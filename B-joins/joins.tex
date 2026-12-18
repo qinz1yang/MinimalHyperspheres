@@ -1,0 +1,378 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,mathtools,array,enumitem,seqsplit,newunicodechar}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlist{itemsep=2pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{²}{\ensuremath{^2}}
+\newunicodechar{³}{\ensuremath{^3}}
+\newunicodechar{⁴}{\ensuremath{^4}}
+\newunicodechar{⁵}{\ensuremath{^5}}
+\newunicodechar{⁶}{\ensuremath{^6}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{∂}{\ensuremath{\partial}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{ᵀ}{\ensuremath{^T}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{∫}{\ensuremath{\int}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{ᶻ}{\ensuremath{^z}}
+\newunicodechar{∗}{\ensuremath{*}}
+\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+
+\begin{document}
+\title{Minimal hyperspheres from a prescribed filling of a spherical join}
+\author{}
+\date{}
+\maketitle
+
+An oscillating Euclidean filling of one transverse cone suffices for all fixed axial dimensions.
+
+\textbf{Theorem B.} Let $K^4\subset S^5$ be a closed smooth embedded minimal hypersurface preserved by a compact group $G\subset O(6)$. Choose the normal $\nu_K$ and write $g\nu_K(\omega)=\chi(g)\nu_K(g\omega)$, $\chi(g)\in\{1,-1\}$. Use real scalar functions transforming by $\chi$. Suppose
+\[B=-\Delta_K-|A_K|^2\]
+has just one eigenvalue $\mu<-9/4$, counted with multiplicity in this sector, and no eigenvalue at $-9/4,-2,4$. Put $\eta=3/2$, $h=5/2$, $\beta=\sqrt{-9/4-\mu}$ and choose a real unit $\mu$-eigenfunction $\phi$.
+
+Let $H^5\subset\mathbb R^6$ be a smooth proper embedded equivariant minimal hypersurface without boundary. Assume the following.
+
+\begin{itemize}
+\item Its one end is the graph $r\omega+U(r,\omega)\nu_K(\omega)$, and a large compact graphical truncation is diffeomorphic to the standard $D^5$.
+\item For some $a\in\mathbb C\setminus\{0\}$ and $\epsilon>0$,
+\[U=r^{-\eta}\operatorname{Re}(a r^{i\beta})\phi+O(r^{-\eta-\epsilon})\]
+through four scaled derivatives.
+\item No nonzero smooth character solution of $(\Delta_H+|A_H|^2)v=0$ with $v=O(r^{-\eta})$ has zero oscillatory coefficient. This coefficient is the limit of (C2) in \hyperref[B:Cap]{Proposition C}.
+\end{itemize}
+
+Then for every fixed integer $q\ge2$ there are infinitely many pairwise non-congruent smooth embedded $G\times O(q)$-invariant minimal hypersurfaces diffeomorphic to the standard $S^{q+4}$ in the unit $S^{q+5}$. They converge with multiplicity one to $J=K*S^{q-1}$, smoothly off $\{0\}\times S^{q-1}$. Their areas converge to $|J|$ and their Morse indices tend to infinity. The profiles converge to $H$ after rescaling by $t_j^{-1}$, where for all sufficiently large consecutive integers $j$ one may use
+\[t_j=\exp\!\left(\frac{\arg a-\arg b_q-j\pi}{\beta}\right),\qquad
+b_q=\frac{2\Gamma(q/2)\Gamma(-i\beta)}{\Gamma((-5/2-i\beta)/2)\,\Gamma((q+5/2-i\beta)/2)}.\tag{B1}\]
+
+The disk is the abstract smooth radial compactification with its end marking. It need not be smoothly embedded in a compactified ambient ball. In fact such ambient smoothness is impossible here, by \hyperref[B:Compactification]{Proposition R}. The disk makes $H$ two-sided, and the end identifies its normal character with that of $K$. For a smoothly asymptotic graphical end the pointwise power saving suffices by \hyperref[B:Cap]{Proposition C, Step 1}.
+
+\textbf{Proof.}
+
+\textbf{1. The two orbit types.} Write points of $J$ as $(\sin s\,\omega,\cos s\,y)$ in $\mathbb R^6_X\oplus\mathbb R^q_Z$. At the singular orbit $X=0$ the axial action is principal. Its quotient has coordinates $X$ and metric and weight
+\[g=|dX|^2+\frac{(X\cdot dX)^2}{1-|X|^2},\qquad w=|S^{q-1}|(1-|X|^2)^{(q-1)/2}.\]
+The profile of $J$ is exactly the cone. On unit rescaled shells the data differ from Euclidean constant data by $O(|X|^2)$. At the other end use the smooth lift $(\omega,Z)\mapsto(\sqrt{1-|Z|^2}\,\omega,Z)$. No boundary condition is imposed at $Z=0$ other than smoothness upstairs. These are \hyperref[B:Center]{Proposition G, Step 1}, and \hyperref[B:Exterior]{Proposition E, Step 1}.
+
+\textbf{2. The exterior trace.} In the axial invariant sector put $r=\sin s$ and $\zeta=-\eta+i\beta$. The radial equation smooth at collapse selects the Gauss solution with parameters $(\zeta-1)/2,(\zeta+q+4)/2,q/2$ and argument $1-r^2$, multiplied by $r^\zeta$. Its real-part trace is $b_q$ in (B1). In a nonoscillatory channel $\mu'$ the good root is $\zeta'=-\eta+\sqrt{\eta^2+\mu'}$. The collapse solution is critical bounded exactly when $\zeta'=1-2k$ for an integer $k\ge0$. Since $\zeta'>-3/2$, these roots are $1,-1$, giving $4,-2$. Thus the exterior critical kernel maps bijectively to $E=\mathbb R b_q$. This includes the logarithmic second solution at collapse when $q=2$, excluded by smoothness. See \hyperref[B:Exterior]{Proposition E, Steps 2–5}.
+
+\textbf{3. The cap and matching.} The dilation field $p\cdot\nu_H$ has coefficient $(h-i\beta)a$. Green's identity with this field forces every critical coefficient into its real span. The assumed injectivity identifies the cap kernel with that line $D$ by \hyperref[B:Cap]{Proposition C, Steps 1–3}. Scaling the cap to $tH$ gives leading height coefficient $t^h t^{-i\beta}a$. At $t=t_j$, $t^{-i\beta}a\in E$, whereas the sine of the angle between $E$ and $t^{-i\beta}D$ is $\beta/\sqrt{h^2+\beta^2}$. Thus the heights match and the two linearized lines are transverse. The ratio $t_{j+1}/t_j=e^{-\pi/\beta}$ is fixed.
+
+\textbf{4. Theorem A in the quotient.} The precise input is the one-tip, one-channel case of Theorem A (Corollary C, with Lemma W, Step 6): for an exact conical exterior in a smooth positive principal quotient chart and a compact smooth lift elsewhere, injective critical traces, no threshold, matching heights and transverse rotated kernel lines give an embedded resolution in the fixed metric, with the prescribed marking and smooth convergence on each side. For this geometry the full proof is \hyperref[B:Gluing]{Theorem $A_J$}, \hyperref[B:Center]{Proposition G} and \hyperref[B:Elliptic]{Proposition P}. In particular no general edge inverse is an additional assumption.
+
+Indeed at $R=t^{3/4}$ interpolate the scaled cap and the normal graph of $t^h$ times the matching exterior field. In the shell norms (G6) the residual is $o(t^h)$. The summed forcing controls the variation of the complex Cauchy datum on the entire neck by (A3). Taking limits first with the inner and outer cuts fixed in their own coordinates identifies the two limiting traces up to $t^{-i\beta}$. Transversality kills both limits. A remaining concentration would give a nonzero bounded field on the full log cylinder, with zero oscillator and no threshold, which is impossible by separation. This gives (A2). The smooth compact lift supplies surjectivity in the character, and (G2) gives a contraction with correction $o(t^h)$ in $X$. In particular the physical correction is $o(t)$ on fixed rescaled core sets. This proves the asserted existence and smooth convergence.
+
+\textbf{5. Topology and separation.} The marked union is $(\overline H\times S^{q-1})\cup(K\times D^q)$ with the end identification on the first factor. A disk diffeomorphism on the first piece induces the needed map on the entire $K$ factor of the second. Hence the result is the rounded boundary of $D^5\times D^q$, with the standard smooth structure. No arbitrary self-map of $S^4$ must extend over $D^5$. The mass of the tube $|X|\le\delta$ is $O(\delta^5)$ for $t\le\delta$. On each sufficiently small annulus of suitably large fixed log length, the unstable mode times a rescaled log cutoff has negative second variation: the limiting form apart from the orbit volume is $\int((\psi')^2-\beta^2\psi^2)$. Arbitrarily many fixed disjoint tests persist by smooth convergence. This proves index divergence and gives pairwise non-congruence after subselection. In fact $t_j\max|A|\to\max_H|A_H|>0$, so all sufficiently late members are pairwise non-congruent. These assertions are \hyperref[B:Consequences]{Proposition T, Steps 1–5}. $\square$
+
+\textbf{Axial scope.} In degree $\ell$ the phase of the exterior line is $\arg\Gamma(-i\beta)+\beta\log(\ell/2)+o(1)$ by \hyperref[B:Exterior]{Proposition E, Step 6}. A fixed low-mode gap does not give a uniform inverse outside the invariant sector: \hyperref[B:Axial]{Proposition U} constructs approximate null fields of arbitrarily high axial degree on the centers and the solutions. The product group preserves the nonlinear equation. In the theorem only degree zero occurs.
+
+\textbf{Other dimensions.} \hyperref[B:Dimension]{Corollary D} gives the general good-root test and the same proof for each fixed transverse dimension $d\ge3$. For $d=4$ the threshold is $-1$ and only $3$ must be further excluded. Neither result asserts existence of its Euclidean cap.
+
+\textbf{Comparison.} Carlotto, \emph{Minimal hyperspheres of arbitrarily large Morse index}, Theorem 2.12, records a round suspension with two poles. Carlotto–Schulz, \emph{Minimal hypertori in the four-dimensional sphere}, Theorem A.1, use three orthogonal blocks for an embedded $T^4$ in $S^5$. Qin–Wang–Zhou, \emph{Chern's spherical Bernstein problem in odd dimensions}, Theorem A, gives a nonequatorial embedded hypersphere for every even $k\ge4$ in $S^{k+5}$. The present implication concerns a prescribed join at fixed $q$; see the \hyperref[B:literature]{comparison with the literature}.
+
+\section{The cap line}\label{B:Cap}
+
+The normal dilation supplies the direction needed for the inverse, not the direction of the height itself.
+
+\textbf{Proposition C.} Set $\eta=3/2$, $h=\eta+1$, and use the group and link of Proposition E with one simple oscillatory eigenvalue and no threshold. Let $\phi$ be the real unit eigenfunction, with frequency $\beta>0$. Let $H^5\subset\mathbb R^6$ be a smooth proper two-sided embedded equivariant minimal hypersurface without boundary. Outside a compact set it is one graph $r\omega+U(r,\omega)\nu_K(\omega)$ with
+\[U=r^{-\eta}\operatorname{Re}(a r^{i\beta})\phi+O(r^{-\eta-\epsilon}),\qquad a\ne0,\quad \epsilon>0.\tag{C1}\]
+The bound includes four derivatives in $\log r$ and link charts. On smooth character Jacobi fields $v=O(r^{-\eta})$ the oscillatory coefficient exists. If its kernel is zero, the space is exactly the real span of $p\cdot\nu_H(p)$ and its trace is $\mathbb R(h-i\beta)a$.
+
+\textbf{Proof.}
+
+\textbf{1. Trace.} Orient the end with normal tending to $\nu_K$. The derivative convention on (C1) also follows, with a smaller saving, from pointwise (C1) and smooth asymptotic convergence on scaled annuli. Indeed the dimensionless remainder on an annulus of radius $\rho$ has supremum $O(\rho^{-h-\epsilon})$ and bounded derivatives of every fixed order there. On slightly smaller charts evaluate its Taylor polynomial of degree $m-1$ on a fixed tensor grid of $m$ distinct nodes per coordinate scaled about the point by $\delta=\rho^{-(h+\epsilon)/m}$. The remainder there is $O(\delta^m)$. Inverting the fixed polynomial evaluation on this grid bounds derivatives of order $k\le4$ by $O(\delta^{m-k})$. Take $m>4(h+\epsilon)/\epsilon$ to retain a positive saving.
+
+In unit annuli after division of lengths by $r$, the end differs from the cone by $O(r^{-h})$ through four derivatives. In these charts the coefficients of the rescaled Jacobi operator differ from those of the cone by $O(r^{-h})$ in $C^{0,\alpha}$, since they involve at most two derivatives of the immersion and the metric is uniformly nonsingular. Proposition P gives bounded $C^{2,\alpha}$ norms of $w=r^\eta v$ on fixed length strips in $x=\log r$. The Euclidean cone has Laplacian $\partial_r^2+4r^{-1}\partial_r+r^{-2}\Delta_K$ and squared shape $r^{-2}|A_K|^2$. Conjugation therefore gives
+\[w_{xx}-(B+\eta^2)w=O(e^{-hx}).\]
+For $p_1(x)=\int_K w\phi$ the derivative of
+\[e^{-i\beta x}\big(p_1(x)-i p_1'(x)/\beta\big)\tag{C2}\]
+is $-i\beta^{-1}e^{-i\beta x}(p_1''+\beta^2 p_1)$. It is integrable. The limit $z$ gives $p_1=\operatorname{Re}(ze^{i\beta x})+O(e^{-hx})$ and the corresponding differentiated expansion. The rest of $w$ tends to zero in $C^2$ on translated unit strips: any nonzero limit would be a bounded solution on the full cylinder orthogonal to $\phi$. Every remaining projection solves $p''-(\mu+\eta^2)p=0$ with $\mu+\eta^2>0$ and hence vanishes. Compactness and Proposition P, Step 3, justify this argument.
+
+\textbf{2. Dilation.} The surfaces $\lambda H$ are minimal. Differentiating at one gives the Jacobi field $D(p)=p\cdot\nu_H(p)$, which has the required character. The graph height differentiates to $U-rU_r$. Its normal speed is that quantity times $\nu_K\cdot\nu_H=1+O(r^{-2h})$. Thus $D$ has coefficient $z_D=(h-i\beta)a\ne0$ and an error with a positive power saving, including one scaled derivative.
+
+\textbf{3. Flux.} Integrate $D\Delta_H v-v\Delta_H D=0$ over the compact part cut off at end parameter $r$. There is no other boundary. On the cut the measure is $r^4(1+O(r^{-h}))dK$ and the outward derivative is $r^{-1}(\partial_x+O(r^{-h})\partial_{x,\omega})$. Since $4-1-2\eta=0$, taking the limit gives precisely the Wronskian of $\operatorname{Re}(z_D e^{i\beta x})$ and $\operatorname{Re}(ze^{i\beta x})$, namely $-\beta\operatorname{Im}(\bar z_D z)$. It vanishes. Only the $\phi$ projection contributes because the dilation error tends to zero in scaled $C^1$. Thus $z\in\mathbb R z_D$. Subtracting the corresponding real multiple of $D$ gives zero by the stated injectivity. $\square$
+
+\section{Smooth structure at infinity}\label{B:Compactification}
+
+The disk condition concerns the cap as a manifold with a marked end.
+
+\textbf{Proposition R.} In (C1), also with the exponents of Corollary D, the abstract compactification by the end collar $(1/r,\omega)$ is diffeomorphic to any sufficiently large graphical truncation, with the same marking. For $a\ne0$ the closure in the ambient radial compactification with boundary defining coordinate $s=1/|p|$ is not a $C^{\lceil d/2\rceil}$ embedded manifold with boundary.
+
+\textbf{Proof.}
+
+\textbf{1. Abstract collar.} The graph specifies a diffeomorphism on a product end. Adjoin the face $1/r=0$ using the product smooth structure. For a large truncation move this endpoint to a small positive value by an increasing smooth diffeomorphism of intervals equal to the identity away from the endpoint, leaving $\omega$ unchanged. Such a diffeomorphism is $x\mapsto x+\delta\chi(x)$ with $\chi=1$ near zero and $\chi=0$ outside the collar, for $\delta$ sufficiently small. This proves the marked assertion.
+
+\textbf{2. Ambient obstruction.} In a spherical tubular chart write $p/|p|=\cos\theta\,\omega+\sin\theta\,\nu_K$. Then $\theta=\arctan(U/r)$ and $s=r^{-1}(1+(U/r)^2)^{-1/2}$. By (C1) and its first derivative this is invertible in the radial variable near the end. With $h=d/2>1$ one has
+\[\theta=s^h\operatorname{Re}(a s^{-i\beta})\phi(\omega)+o(s^h).\]
+If the closure were embedded of class $C^{\lceil h\rceil}$, the tangent at the boundary would contain the link tangents and the pure $s$ direction, by secants at fixed $\omega$ and $\theta=o(s)$. Projection to $(s,\omega)$ would have invertible differential there, so the angular function itself would have that class. At a point with $\phi\ne0$ all Taylor coefficients of order strictly less than $h$ vanish. If $h$ is nonintegral, Taylor's theorem would give $\theta=O(s^{\lceil h\rceil})$. If $h$ is integral, $\theta/s^h$ would have a limit. Both conclusions contradict the two sequences of phases realizing opposite nonzero real parts. $\square$
+
+\section{The equivariant center}\label{B:Center}
+
+This construction localizes the only singular estimate to a five-dimensional profile with a positive smooth density.
+
+\textbf{Proposition G.} Assume the invariant kernel hypotheses of Proposition E and the cap hypotheses of Proposition C. Write $b=2A_{q,0}$ and choose arguments once. For each sufficiently large integer $j$ set
+\[t=t_j=\exp((\arg a-\arg b-j\pi)/\beta),\qquad h=5/2,\qquad R=t^{3/4}.\tag{G1}\]
+There is a smooth closed embedded equivariant center $M_t$ obtained by replacing the singular orbit in $J$ with $tH$ in the $X$ coordinates. It has the end marking of $H$. Give its sphere-normal graphs the mean curvature map $\mathcal H_t$, pulled back to the center. Use the sign for which its derivative at zero is $L_t=\Delta_{M_t}+|A_{M_t}|^2+n$. On scalar normal speeds of the given character, invariant in the axial coordinates, the norms defined in Step 4 satisfy
+\[\|\mathcal H_t(0)\|_Y=o(t^h),\qquad
+\|N_t(u)-N_t(v)\|_Y\le Ct^{-h}(\|u\|_X+\|v\|_X)\|u-v\|_X,\tag{G2}\]
+where $N_t(u)=\mathcal H_t(u)-\mathcal H_t(0)-L_tu$ and $\|u\|_X+\|v\|_X\le c t^h$ for a fixed sufficiently small $c>0$. Such graphs are embedded. In cone chart coordinates $r,\omega$ the coefficients of $r^2 L_t$ in $\log r,\omega$ on invariant functions differ from those of $r^2 L_{C(K)}$ by
+\[O\big(r^2+(t/r)^h\big),\qquad K_0 t\le r\le\delta_0,\tag{G3}\]
+for fixed sufficiently large $K_0$ and small $\delta_0$. The coefficient estimate holds also in unit strip $C^{0,\alpha}$ norms, $0<\alpha<1$.
+
+\textbf{Proof.}
+
+\textbf{1. Lift and equation.} In $|X|<1$ use $(X,f(X)y)$, $f=(1-|X|^2)^{1/2}$, $y\in S^{q-1}$. The ambient round metric is
+\[g+f^2g_{S^{q-1}},\qquad g=|dX|^2+(X\cdot dX)^2/(1-|X|^2).\]
+An invariant hypersurface here is a profile times the entire orbit. Its unit normal is horizontal. Horizontal geodesics with initial velocity in the base keep $y$ fixed, as follows either from the metric or the great circle formula. The lifted area is the profile area for $g$ times $|S^{q-1}| f^{q-1}$, equivalently up to a constant for $f^{2(q-1)/5}g$. Use the scalar mean curvature equal to the trace of $\langle\nabla_i \partial_j,\nu\rangle$. For a profile with $g$-unit normal $\nu$ the lifted mean curvature is
+\[\mathcal H_g-(q-1)\nu(\log f).\tag{G4}\]
+Indeed each unit orbit direction has horizontal acceleration $-\nabla_g\log f$. The normal graphs here are $g$-normal graphs. In coordinates $X=\rho\xi$ on a bounded $\xi$ set the metric divided by $\rho^2$ on the base is Euclidean plus $O(\rho^2)$, and $f(\rho\xi)=1+O(\rho^2)$ with all fixed derivatives. Hence (G4) multiplied by $\rho$ is the Euclidean scaled mean curvature plus an $O(\rho^2)$ operator error, including its first two graph derivatives on uniformly regular bounded charts. This follows directly by forming the inverse induced metric, the normal and the covariant second derivatives; all denominators are bounded away from zero there.
+
+For completeness, if $A_{ij}=\langle\nabla_i\partial_j,\nu\rangle$ and the velocity is $u\nu$, then $\dot g_{ij}=-2u A_{ij}$ and $\dot\nu=-\nabla u$. Differentiating $A_{ij}$ in a geodesic frame on the hypersurface gives $\nabla^2_{ij}u-u A_i{}^k A_{kj}+u\langle \mathrm{Rm}(\nu,\partial_i)\partial_j,\nu\rangle$ by commuting the two covariant derivatives. Taking the trace and differentiating the inverse metric gives the asserted $L_t$ even before minimality. In Euclidean space the curvature term is zero. At $Z=0$ we use only smooth charts upstairs, not (G4) as a boundary equation.
+
+\textbf{2. Outer and inner graphs.} Set $z_t=t^{-i\beta}a\in\mathbb R b$ and let $V_t$ be the exterior Jacobi field of trace $z_t$ from Proposition E. These fields have only two possible signs for a fixed magnitude. On the exterior use the spherical normal graph of $t^h V_t$. It is smooth also at $Z=0$. Where $r$ is small use instead Euclidean cone coordinates in the profile, $X=r\omega+W\nu_K(\omega)$; hereafter $r$ denotes this cone foot radius. If $r_0$ was the join radius and $u=t^h V_t(r_0,\omega)$, the exact conversion is
+\[r=r_0\cos u,\qquad W=\sin u.\]
+On $r_0\gtrsim R$ and $r_0$ small, $u/r_0=O((t/r_0)^h)$ through all fixed scaled derivatives. Thus $\partial_{r_0}r=1+O(u^2+|u||r_0 u_{r_0}|)>0$ there. On a shell of radius $\rho\gtrsim R$ the outer height in units of $\rho$ equals
+\[\frac{t^h}{\rho}r^{-\eta}\operatorname{Re}(z_t r^{i\beta})\phi
+ + O\big((t/\rho)^h\rho^2+(t/\rho)^{2h}\big).\tag{G5}\]
+The error follows from Proposition E, $\sin u=u+O(u^3)$ and the foot change $r/r_0=1+O(u^2)$. These bounds hold through four scaled derivatives by implicit differentiation, using the bounds on the analytic radial factors and smooth $\phi$.
+
+In the inner profile take exactly $tH$, so its height on the end is $tU(r/t,\omega)$. By (C1) its height in units of $\rho$ is the leading term in (G5) with error $O((t/\rho)^{h+\epsilon})$ through four scaled derivatives. Interpolate the two heights on $[R,2R]$ with a smooth cutoff of $r/R$ equal to the respective constants in collars. Construct both graphs on slightly enlarged shells before cutting. The central part is the whole truncated cap, not an extension of the end coordinates over its interior. It lies in $|X|<1$ for large $j$ by properness and the single graphical end. Equivariance holds since the foot radius is invariant and all signed heights have the normal character. Choose the normals to agree on the graphical end.
+
+\textbf{3. Geometry.} On $K_0t\le r\le\delta_0$ the center profile divided by the shell radius is a graph of size $O((t/r)^h)$ through four scaled derivatives over the cone. On the compact rescaled inner part it is precisely the fixed cap profile. Elsewhere it converges to the smooth join in the ambient sphere. This proves embeddedness: the end uses a fixed embedded tube of the link cone on each rescaled annulus, with $|X|/r$ close to one. Feet of the cone-normal chart are unique on overlaps by the tubular coordinates of $K$ on $S^5$. A sufficiently enlarged compact cap contains the interface with the end; its complement leaves every fixed compact set in cap coordinates. The outer graph is single valued on the compact regular part, with overlap given by the increasing foot change above. The boundary collars are identified by the same $(\omega,y)$. The operator on invariant functions in the profile is
+\[\Delta_{P,g}+(q-1)\nabla_P\log f\cdot\nabla_P+|A_{P,g}|^2+(q-1)(\nu\log f)^2+n,\]
+where $P$ denotes the profile; this follows from the volume element and the orbit curvatures in Step 1. Scaling and the profile bounds prove (G3).
+
+There is an embedded normal tube of variable radius $c_0\max(t,|X|)$ with uniform $c_0>0$. Local immersivity follows by the inverse function theorem in scaled horizontal charts and the product with $y$ near the core, and ordinary charts away from it. If injectivity failed for constants tending to zero, the two base points would have comparable scales by the Lipschitz bound on $|X|$, and distance little-oh of that scale. Near $X=0$ they must also have identical $y$ since short normal geodesics keep $y$ fixed. For $|X|/t$ bounded one passes to the embedded compact cap on an enlarged set, for $|X|/t\to\infty$, $|X|\to0$ to a single embedded cone annulus, and for $|X|$ bounded below to the regular exterior. On each enlarged compact set there is single-sheeted $C^2$ convergence. In a chart about the common limiting point, the normal map has derivative uniformly close on a small convex ball to a fixed invertible matrix, contradicting the collision. This also justifies a common radius for local immersivity.
+
+\textbf{4. Norms.} Cover the compact core at scale $t$, the neck by dyadic annuli at their radii, and the remaining fixed exterior at scale one. Use finitely many unit profile charts on each of the first pieces, and ordinary unit hypersurface charts on the last, including Cartesian $Z$ at collapse. The fixed seams can be covered in either description: on overlaps away from collapse $y$ is a smooth product variable and functions are independent of it. Use charts with enlargements and bounded overlap, extending the shell description slightly at both ends. For each piece $D$ let $\rho_D$ be its scale and $[u]_{k;D}$ the maximum $C^{k,\alpha}$ norm in those unit charts, without changing values. Put
+\[\|u\|_X=\max_D \rho_D^\eta [u]_{2;D},\qquad
+\|F\|_Y=\sum_D \rho_D^{\eta+2}[F]_{0;D}.\tag{G6}\]
+Enlarging a piece by a fixed factor costs a bounded number of comparable neighbors and hence changes norms by bounded factors. At fixed $t$ these norms are equivalent on invariant functions to the ordinary Hölder norms, without a uniform equivalence claim. Each scale occurs a bounded number of times in a dyadic range. The bounds of Steps 1–3 give uniform $C^{3,\alpha}$ charts and uniform ellipticity of the rescaled invariant linearization.
+
+\textbf{5. Residual.} A bound $E$ for $\rho_D\mathcal H_t$ in a unit chart costs $\rho_D^h E$ in $Y$. On the unchanged inner pieces $E\le C\rho_D^2$ by (G4) and flat minimality, so their total cost is $O(R^{h+2})$. On the unchanged exterior pieces $E\le C(t/\rho_D)^{2h}$ by minimality of $J$ and the Jacobi equation of $V_t$, using the scaled graph Taylor estimate of Step 6. Their total cost is $O(t^{2h}R^{-h})$. On the interpolation shell the common leading height solves the Euclidean cone Jacobi equation. The scaled mean curvature there is bounded by
+\[C\big(R^2+(t/R)^{h+\epsilon}+(t/R)^h R^2+(t/R)^{2h}\big)\]
+by (G4), (G5), the scaled cutoff bound and the quadratic Taylor remainder about the flat cone. The four derivative bounds suffice for the $C^{2,\alpha}$ height estimates. Consequently
+\[t^{-h}\|\mathcal H_t(0)\|_Y\le C\big(R^{h+2}t^{-h}+(t/R)^\epsilon+R^2+(t/R)^h\big)=o(1),\]
+since $3(h+2)/4-h=7/8>0$.
+
+\textbf{6. Graph remainder.} On a scale $\rho$ chart the graph variable is $u/\rho$ with norm at most $C\rho^{-h}\|u\|_X$. The scaled curvature is a smooth expression in the position, first derivatives and second derivatives of this graph, affine in the latter. In coordinates the immersion is the metric normal exponential of the center evaluated at that variable, and the second fundamental form is its covariant second derivative paired with the unit normal. On a common small ball the induced metric is uniformly invertible. The chart bounds in Step 4 and the smooth scaled metric bounds therefore bound the first two derivatives of this map $C^{2,\alpha}\to C^{0,\alpha}$ uniformly, by the product inequality for Hölder functions. This applies to the exact cone and join charts used in Step 5 as well. The tube in Step 3 gives embeddedness for $\|u\|_X\le c t^h$. The Taylor difference on each piece, weighted as in Step 5, costs at most $C\rho^{-h}(\|u\|_X+\|v\|_X)\|u-v\|_X$. Summing $\sum_D\rho_D^{-h}\le C t^{-h}$ proves (G2). $\square$
+
+\section{The spherical exterior}\label{B:Exterior}
+
+The calculation gives both the matching line and the precise test for invisible fields.
+
+\textbf{Proposition E.} Let $K^4\subset S^5$ be a closed smooth embedded two-sided minimal hypersurface. Fix a compact subgroup of $O(6)$ preserving it and use the real scalar sector of its normal character. Let $q\ge2$, $n=q+4$, $\eta=3/2$, and $B=-\Delta_K-|A_K|^2$, with $\Delta=\operatorname{div}\nabla$. Write $r=|X|$ in $S^{q+5}\subset\mathbb R^6_X\oplus\mathbb R^q_Z$. On $J=K*S^{q-1}$ require Jacobi fields to be smooth at $Z=0$ and $O(r^{-\eta})$ at $X=0$. For a link eigenvalue $\mu$ and a degree $\ell$ axial harmonic the following hold.
+
+\begin{enumerate}[label=\arabic*.]
+\item If $\mu<-\eta^2$, put $\beta=\sqrt{-\eta^2-\mu}$, $\zeta=-\eta+i\beta$ and
+\[a=(\zeta+\ell-1)/2,\qquad b=(\zeta+\ell+n)/2,\qquad c=\ell+q/2.\]
+There is one real radial line. Its coefficient in $r^{-\eta}\operatorname{Re}(z r^{i\beta})$ spans $\mathbb R A_{q,\ell}$, where
+\[A_{q,\ell}=\frac{\Gamma(c)\Gamma(-i\beta)}{\Gamma(\bar a)\Gamma(\bar b)}\ne0.\tag{E1}\]
+The remainder is $O(r^{2-\eta})$ through any fixed number of log-radial and angular derivatives, for each fixed degree.
+\item If $\mu>-\eta^2$, put $\zeta=-\eta+\sqrt{\eta^2+\mu}$. A nonzero such radial solution exists precisely when
+\[\zeta+\ell=1-2j,\qquad j\in\mathbb Z_{\ge0}.\tag{E2}\]
+Its critical trace is zero.
+\item For fixed $q,\beta$, as $\ell\to\infty$,
+\[\arg A_{q,\ell}=\arg\Gamma(-i\beta)+\beta\log(\ell/2)+o(1)\pmod {2\pi}.\tag{E3}\]
+In particular there is no positive angular separation from any fixed line over all sufficiently high degrees.
+\end{enumerate}
+
+Thus in the $O(q)$-invariant sector, if there is exactly one low eigenvalue counted with multiplicity and none at $-9/4,-2,4$, the entire critical-bounded kernel maps isomorphically by trace onto $\mathbb R A_{q,0}$. There is no hypothesis at $0$.
+
+\textbf{Proof.}
+
+\textbf{1. Geometry and endpoints.} Parametrize the regular part by $(\sin s\,\omega,\cos s\,y)$, where $0<s\le\pi/2$, $\omega\in K$, $y\in S^{q-1}$. Its metric is
+\[ds^2+\sin^2s\,g_K+\cos^2s\,g_{S^{q-1}}.\]
+The normal is $(\nu_K,0)$. Differentiating it gives the shape operator of $K$ divided by $\sin s$ on the link directions and zero on their complement. This proves minimality. At $Z=0$ use the smooth parametrization $(\sqrt{1-|Z|^2}\,\omega,Z)$. The Jacobi equation $(\Delta_J+|A_J|^2+n)u=0$ projected onto the two eigenfunctions becomes
+\[u''+(4\cot s-(q-1)\tan s)u'+\left(n-\frac{\mu}{\sin^2s}-\frac{\ell(\ell+q-2)}{\cos^2s}\right)u=0.\]
+Here and below $u$ in a radial equation denotes the radial coefficient. The angular eigenvalue follows by applying the Euclidean Laplacian to a homogeneous harmonic polynomial. Taylor expansion in $Z$ gives $u=O((\cos s)^\ell)$: polynomials of lower degree are orthogonal to a degree $\ell$ harmonic, by decomposing homogeneous polynomials into harmonics times powers of $|Z|^2$. This decomposition follows by induction, since $\Delta(|Z|^{2k}P_m)=2k(2m+q+2k-2)|Z|^{2k-2}P_m$ for harmonic homogeneous $P_m$ of degree $m$.
+
+\textbf{2. Regular solution.} Put $x=\cos^2s$. The radial equation becomes
+\[x(1-x)u_{xx}+[q/2-(n+1)x/2]u_x+\tfrac14[n-\mu/(1-x)-\ell(\ell+q-2)/x]u=0.\]
+Substitute $u=(1-x)^{\zeta/2}x^{\ell/2}v$, with $\zeta(\zeta+3)=\mu$. The singular terms cancel. With $a,b,c$ as in the statement, also for real $\zeta$, the equation is
+\[x(1-x)v''+[c-(a+b+1)x]v'-abv=0.\]
+Let $F(a,b;c;x)=\sum_{k\ge0}(a)_k(b)_kx^k/((c)_k k!)$, with $(p)_k=\prod_{i=0}^{k-1}(p+i)$. This series solves the equation for $|x|<1$ and equals one at zero. Any independent solution is unbounded there: reduction of order around this solution integrates $x^{-c}(1+O(x))$ and $c\ge1$, including the logarithm at $c=1$. Thus the normalized solution is unique. It yields a smooth field in $Z$ after restoring the angular harmonic, and the normalized radial $u$ is real by uniqueness.
+
+\textbf{3. The connection coefficient.} We give the identity to cover also the possible integral exponent differences below. For fixed real $c>0$, if $\operatorname{Re}(c-a-b)>0$ then
+\[F(a,b;c;1)=\frac{\Gamma(c)\Gamma(c-a-b)}{\Gamma(c-a)\Gamma(c-b)}.\tag{E4}\]
+Indeed for $0<\operatorname{Re} b<c$ integrate $(1-xt)^{-a}$ against $t^{b-1}(1-t)^{c-b-1}dt$ on $(0,1)$, normalized to mass one. Termwise integration gives $F$; taking $x\uparrow1$ gives the displayed beta integral. The beta identity follows by changing variables to sum and ratio in the two gamma integrals. Extend to the indicated half-space by holomorphy: consecutive series terms at one have ratio $1+(a+b-c-1)/k+O(k^{-2})$, giving locally uniform absolute convergence there, also by the recurrence in terminating cases. For clarity, the reciprocal gamma function has zeros just at the nonpositive integers. Indeed for $\operatorname{Re}p>0$,
+\[\Gamma(p)=\lim_{m\to\infty}\int_0^m t^{p-1}(1-t/m)^m\,dt=\lim_{m\to\infty}\frac{m^p m!}{p(p+1)\cdots(p+m)}.\]
+Dominated convergence gives the first equality and integration by parts the second. In the reciprocal product the factors $(1+p/k)e^{-p/k}$ have summable deviations from one on compact sets, and $\sum_{k=1}^m1/k-\log m$ converges. This gives the asserted entire reciprocal and zero set.
+
+Write $D=c-a-b$. For $D\notin\mathbb Z$ the two solutions near $x=1$ are
+\[F(a,b;1-D;1-x),\qquad (1-x)^D F(c-a,c-b;1+D;1-x),\]
+by substitution. The coefficient of the first in $F(a,b;c;x)$ equals (E4) for $\operatorname{Re}D>0$. It continues to all $D\notin\mathbb Z$: solve for both coefficients by values and first derivatives at $x=1/2$, where the Wronskian is nonzero. The parameter domain is connected. For $D=-i\beta$, $c-a=\bar b$ and $c-b=\bar a$. Restoring the prefactors, the second leading coefficient is the conjugate of the first by reality and the two distinct powers. Thus the normalized field has $z=2A_{q,\ell}$. Its power series in $r^2$ on both branches gives the stated remainder. Neither gamma denominator is singular.
+
+\textbf{4. Real roots.} In this case $a+b-c=\zeta+\eta>0$. The identity
+\[F(a,b;c;x)=(1-x)^{c-a-b} F(c-a,c-b;c;x)\]
+follows by substitution and normalization at zero. Apply (E4) to the last factor. The coefficient of $r^{-\eta-\sqrt{\eta^2+\mu}}$ is $\Gamma(c)\Gamma(a+b-c)/(\Gamma(a)\Gamma(b))$. It must vanish for critical boundedness. Since $b>0$, this means $a=-j$ exactly. Then the original series terminates and the solution is $O(r^\zeta)$. This argument does not remove resonant integer differences by a limiting assertion.
+
+\textbf{5. The invariant kernel.} Here $\ell=0$, so the only values in (E2) above $-3/2$ are $1,-1$, giving $\mu=4,-2$. Projecting any critical-bounded field at each $s$ onto an orthonormal link eigenbasis in the character gives the endpoint bounds of Step 1 and critical boundedness for each coefficient. By Steps 2–4 only the one oscillatory projection can survive. Completeness on each compact link slice proves the assertion, without summing asymptotic expansions. For the compact spectral fact see \hyperref[B:Elliptic]{Proposition P, Step 3}.
+
+\textbf{6. Phase winding.} For $p>0$ and fixed real $v$, $\Gamma(p+iv)/\Gamma(p)=p^{iv}(1+o(1))$ as $p\to\infty$. In fact the probability density $t^{p-1}e^{-t}/\Gamma(p)$ has mean and variance $p$ by integration by parts. Thus $t/p\to1$ in probability and $(t/p)^{iv}$ is bounded with expectation tending to one. Apply this twice with $v=-\beta/2$ and $p=\ell/2+O(1)$ in the denominators. This gives (E3). Rounding $2\exp((\theta-\arg\Gamma(-i\beta)+k\pi)/\beta)$ to integers as $k\to\infty$ approximates any line of angle $\theta$.
+
+In particular, a test of finitely many phases cannot certify uniform transversality on all axial harmonics. This assertion concerns the limiting lines, not exact nullity of a smooth compact resolution. In the invariant problem the only axial harmonic is the constant. Nonlinear operations, the equation and the projections onto invariant functions preserve this restriction. $\square$
+
+\section{The one-orbit form of Theorem A}\label{B:Gluing}
+
+Only the following transverse case of Theorem A is needed; the proof is included to specify the treatment of the collapsing orbit.
+
+\textbf{Theorem $A_J$.} Use the equivariant link and cap of Propositions E and C, with the simple low eigenvalue, the three exclusions of Proposition E, (C1) and injective cap trace. For every fixed $q\ge2$ and every sufficiently large consecutive $j$, the center of Proposition G admits an equivariant sphere-normal graph of height $u_t$, $\|u_t\|_X=o(t^h)$, which is a smooth embedded minimal hypersurface $M_t^*$ in the unchanged round sphere. It is isotopic through embedded graphs to $M_t$. Its profiles in $X/t$ converge smoothly on compact sets to $H$; away from $X=0$ the hypersurfaces converge smoothly as single graphs to $J$.
+
+\textbf{Proof.}
+
+\textbf{1. Matching.} The exterior has trace line $E=\mathbb R b$ by Proposition E. Proposition C gives the cap kernel line $D=\mathbb R(h-i\beta)a$. Both traces are injective. At the scales (G1), $t^{-i\beta}a\in E$ but
+\[\sin\angle(E,t^{-i\beta}D)=\frac{\beta}{\sqrt{h^2+\beta^2}}>0.\tag{A1}\]
+Indeed we compare two real lines in $\mathbb C$, and multiplication by $h-i\beta$ has precisely this sine in absolute value. No modulus of the cap other than scaling is used.
+
+\textbf{2. Local limits in the inverse estimate.} We prove for the operator on the center in the stated sector
+\[\|v\|_X\le C\|L_t v\|_Y.\tag{A2}\]
+If false along a sequence $j\to\infty$, normalize $\|v\|_X=1$, $F=L_t v$, $\|F\|_Y\to0$. Pass to a subsequence with $t^{-i\beta}\to\lambda$. On exterior compact sets, including $Z=0$, the pulled back $v$ converge along a subsequence in $C^2$ to a Jacobi field $v_o$. On fixed compact cap sets the functions $t^\eta v$ pulled back by $X=tp$ converge in $C^2$ to a Euclidean Jacobi field $v_i$. Indeed the unit chart bounds in (G6) give local compactness, and (G4) after rescaling converges with its linearization to the Euclidean equation. The rescaled forcing tends to zero on every fixed such set. Both limits are smooth by Proposition P and have the required sector and critical bounds. On the cap end the bound is $O((r/t)^{-\eta})$ for the rescaled fields. On the exterior the bound is $O(r^{-\eta})$. The norms involve no axial derivatives on the profile; all these fields are invariant under $O(q)$.
+
+\textbf{3. Transport on the full neck.} In the cone foot charts put $x=\log r$, $w=r^\eta v$ and $p_1=\int_K w\phi$. The $C^{2,\alpha}$ norms of $w$ on unit strips are uniformly bounded. Conjugating (G3) gives
+\[w_{xx}-(B+\eta^2)w=r^{\eta+2}F+O(r^2+(t/r)^h).\]
+For $Z_1=e^{-i\beta x}(p_1-i p_1'/\beta)$, differentiating as in (C2) and integrating on any subinterval yields
+\[\operatorname{osc}_{[\log(K_*t),\log\delta]}Z_1
+\le C(\|F\|_Y+\delta^2+K_*^{-h})\tag{A3}\]
+for every $K_*\ge K_0$ and $0<\delta\le\delta_0$ with $K_*t<\delta$. Here oscillation means the supremum of pairwise distances. The first term is a sum of the shell suprema times bounded logarithmic lengths. It has no factor counting shells. The other two terms are the integrals of $r^2$ and $(t/r)^h$ in $d\log r$.
+
+First fix $K_*,\delta$ and take the sequence limit. At $\delta$ the Cauchy expression converges to that of $v_o$ because the outer foot change tends to the identity in $C^1$ there. At $K_*t$ it converges to $\lambda$ times the Cauchy expression of $v_i$ at cap radius $K_*$. In fact $r^\eta v=(r/t)^\eta t^\eta v$ and $\partial_{\log r}=\partial_{\log(r/t)}$. Only the complex rotation remains; there is no $t^h$ in this comparison. Now send $K_*\to\infty$ and $\delta\downarrow0$. By Propositions C and E, (A3) gives $\operatorname{tr}v_o=\lambda\operatorname{tr}v_i$. By (A1) both traces vanish. Injectivity yields $v_o=v_i=0$.
+
+\textbf{4. Exclusion of intermediate concentration.} Proposition P on enlarged charts, scaled back, gives
+\[\|v\|_X\le C\big(\|F\|_Y+\sup_{M_t}\max(t,|X|)^\eta|v|\big).\]
+Thus there must be points on shells of radii $r_t\to0$, $r_t/t\to\infty$ with $|w|$ bounded below. Translate $x$ by $\log r_t$ and extract a nonzero bounded $C^2_{\rm loc}$ limit on $\mathbb R\times K$. By (G3) it solves $w_{xx}-(B+\eta^2)w=0$. Its $\phi$ projection vanishes: apply (A3) from the fixed exterior radius $\delta$ to each translated point, take the sequence limit using $v_o=0$, then let $K_*\to\infty$, $\delta\downarrow0$. This forces $|Z_1|$ and hence $|p_1|$ to tend to zero there. Every other projection is a bounded combination of exponentials with nonzero opposite real exponents on the full line, hence zero. Completeness contradicts a nonzero limit and proves (A2).
+
+\textbf{5. Compact solvability and correction.} For fixed $t$ the center is a closed smooth hypersurface upstairs, not a profile with a degenerate boundary condition. Its real Jacobi operator commutes with the product group on scalar functions. Apply Proposition P, Step 4, in the normal character times the trivial axial character. By (A2) the sector kernel is zero. The inverse from $Y$ to $X$ thus exists with a uniform bound $C_0$. The curvature map preserves the sector: the normal and signed scalar both change by the same character, so a sector height gives an equivariant graph. Solving the resulting scalar equation sets its whole mean curvature to zero.
+
+On the closed $X$ ball of radius $2C_0\|\mathcal H_t(0)\|_Y=o(t^h)$ consider
+\[u\longmapsto-L_t^{-1}(\mathcal H_t(0)+N_t(u)).\]
+Its value at zero has at most half that norm and its Lipschitz constant tends to zero by (G2). It therefore has a fixed point by iteration in the complete ball. If the radius is zero take $u=0$. By Proposition G the segments from zero to the resulting heights give embedded graphs. The solution is smooth by Proposition P, Step 2, in ordinary charts upstairs. In the fixed exterior and fixed rescaled cap charts the height divided by the local length tends to zero in $C^{2,\alpha}$. Higher convergence follows by the same interior argument, using smooth convergence of the background charts on each such compact set and (G4) on the cap. No estimate uniform in $q$ has been used. $\square$
+
+\section{Interior and compact elliptic facts}\label{B:Elliptic}
+
+These facts separate the local estimates from solvability on each fixed smooth lift.
+
+\textbf{Proposition P.} Fix $0<\alpha<1$. On unit balls a uniformly elliptic scalar operator $L=a^{ij}\partial_{ij}+b^i\partial_i+c$ with bounded $C^{0,\alpha}$ coefficients satisfies
+\[\|u\|_{C^{2,\alpha}(B_{1/2})}\le C(\|u\|_{C^0(B_1)}+\|Lu\|_{C^{0,\alpha}(B_1)}).\tag{P1}\]
+Here $u$ is $C^{2,\alpha}$ up to the boundary and $C$ depends only on the indicated bounds, dimension and exponent. Smooth quasilinear elliptic equations give interior smoothness and corresponding higher interior bounds from a $C^{2,\alpha}$ bound on compact elliptic ranges of the jets. On a smooth closed Riemannian manifold, $L=\Delta+V$ for smooth real $V$ has a complete smooth orthonormal eigenbasis in $L^2$, with eigenvalues bounded above and tending to $-\infty$ if infinite. The same holds on any scalar sign sector for a group of isometries preserving $V$. On that sector a trivial kernel implies solvability $C^{2,\alpha}\to C^{0,\alpha}$.
+
+\textbf{Proof.}
+
+\textbf{1. Interior bound.} Write $d(x)=1-|x|$. Use the maximum of the quantities $\sup d^j|D^ju|$ for $0\le j\le2$ and
+\[\sup_{x\ne y}\min(d(x),d(y))^{2+\alpha}\frac{|D^2u(x)-D^2u(y)|}{|x-y|^\alpha}.\]
+If this maximum is not controlled by the right hand side of (P1), take a sequence normalized to maximum one with $\|u\|_\infty+\|Lu\|_{0,\alpha}\to0$. For any centers $x$ the functions $U(z)=u(x+d(x)z)$ are bounded in $C^{2,\alpha}(B_{1/2})$ and tend to zero in $C^2(B_{1/3})$ by compactness. Thus the first three quantities tend to zero. Choose pairs attaining at least half the last supremum with the smaller distance to the boundary at $x$. Then $\delta=|y-x|/d(x)\to0$ by the second derivative bound just proved.
+
+Subtract the Taylor polynomial $T_2U$ at zero. Set $W(z)=(U(\delta z)-T_2U(\delta z))/\delta^{2+\alpha}$. These functions have a subsequential $C^2_{\rm loc}$ limit on the whole space. Indeed their two-jets vanish at zero and their second derivatives have a uniform Hölder seminorm on every fixed ball, with the same bound for all balls. The limit has a nonzero second derivative at a point of the unit sphere. On $B_{1/3}$ write $a_x(z)=a(x+d(x)z)$ and use similarly rescaled lower coefficients with factors $d(x),d(x)^2$. In the equation for $U$, subtract its value at zero and divide by $\delta^\alpha$ at $\delta z$. The contribution of the rescaled forcing tends to zero. So do the variations of coefficients times the jets at zero, since those jets tend to zero. Differences of $U,DU$ contribute $O(\delta^{1-\alpha})$ on fixed balls. Hence the limit solves a constant strictly elliptic homogeneous principal equation. After a linear change of variables its second derivatives are harmonic and grow at most like $1+|z|^\alpha$. Indeed the mean value identity for the limit follows by integrating the Laplacian over balls; averaging with a smooth radial kernel gives smoothness. Differentiating this averaging identity on balls of radius $R$ bounds the gradient of each second derivative at a fixed point by $O(R^{\alpha-1})$. They are therefore constant, a contradiction. This proves the weighted bound and (P1).
+
+\textbf{2. Smooth solutions.} Apply (P1) on smaller balls to difference quotients of a $C^{2,\alpha}$ solution of a smooth quasilinear equation. By integrating the derivative of the equation along the segment between the two translated jets, the coefficients and the explicit position derivative on the right are bounded in $C^{0,\alpha}$. Ellipticity holds for sufficiently short translations by continuity. The quotients have bounded supremum. Passing to the limit gives $C^{2,\alpha}$ bounds for the first derivatives, since the Hölder bound passes under uniform convergence. Differentiate the equation and repeat on nested balls. This also proves the asserted uniform bounds for a family with uniform smooth coefficient bounds and a common elliptic neighborhood of the jets.
+
+\textbf{3. Compact spectrum.} Choose $M>1+\|V\|_\infty$. The form $\int(\nabla u\cdot\nabla v+(M-V)uv)$ gives an equivalent Hilbert norm on $H^1$. Representing the functional $v\mapsto\int fv$ in this norm gives a weak inverse $T$ of $M-L$ from $L^2$ to $H^1$. As an $L^2$ operator it is positive, symmetric, injective and compact. For compactness, localize a bounded $H^1$ sequence to finitely many interior chart cubes using cutoffs. Extend by zero to larger periodic cubes. The squared $L^2$ tails of Fourier modes of frequency above $N$ are bounded by $C/N^2$, so diagonal convergence of the finite parts suffices. A positive compact symmetric operator has an orthonormal basis of eigenvectors on the complement of its kernel: maximize its quadratic form on the unit ball by weak compactness and strong convergence of the images, then iterate on orthogonal complements. A positive maximum is an eigenvalue by first variation. Infinite successive maxima tend to zero by compactness, so the remaining form is zero. This proves the asserted spectrum for $L=M-T^{-1}$. Uniqueness of the weak inverse makes $T$ commute with isometries preserving $V$, so the same argument works on the closed sign sector.
+
+Here are details of regularity for this use of the weak inverse. In a chart write the weak equation as $-\partial_i(A^{ij}\partial_j u)=F$, with smooth positive definite coefficients after multiplication by the volume density. For $F\in L^2$ test with $-D_{-h}(\psi^2 D_h u)$, where $\psi$ has compact support and $D_h$ is a coordinate difference quotient. Discrete integration by parts gives a principal term $\int\psi^2 A(\cdot+h)\nabla D_hu\cdot\nabla D_hu$. The other terms are bounded by
+\[C(\|u\|_{H^1}+\|F\|_2)(\|\psi\nabla D_hu\|_2+\|u\|_{H^1})\]
+on a slightly larger chart, using bounded $D_h A$, $\|D_hu\|_2\le\|\partial u\|_2$ there and the same inequality for $\psi^2 D_hu$. Absorption and weak limits give interior $H^2$. Differentiating $k$ times with $u\in H^{k+1}$ and $F\in H^k$ leaves commutators with at most $k+1$ derivatives of $u$ after expanding the divergence. The same estimate gives $H^{k+2}$ locally. Smooth forcing, or a smooth multiple of $u$ as forcing, thus gives all orders. Local Fourier series as above give continuous derivatives of every order by Cauchy–Schwarz with sufficiently many powers of frequency. This proves smoothness also for the weak eigenvectors.
+
+\textbf{4. Range in Hölder spaces.} In the full space a smooth right hand side orthogonal to $\ker L$ has a smooth solution perpendicular to that kernel. Expand in Step 3 and divide nonzero coefficients by the eigenvalues. The resulting series is in $L^2$ and satisfies $u=T(Mu-f)$ by coefficients, so is a weak solution and smooth. A finite cover and (P1) give $\|u\|_{2,\alpha}\le C(\|Lu\|_{0,\alpha}+\|u\|_\infty)$. On the orthogonal complement of the kernel the supremum term can be removed, by contradiction and compactness in $C^2$. Approximate a Hölder $f$ perpendicular to the kernel uniformly by smooth functions with bounded $C^{0,\alpha}$ norms, using cutoff charts and convolution and subtracting the finite kernel projection. The corresponding solutions have a subsequential $C^2$ limit with the same $C^{2,\alpha}$ bound. This proves solvability on the complement. If the sign sector contains no kernel, the orthogonal projection of a sector $f$ to the full kernel is zero: the projection commutes with the group. Uniqueness on the complement makes the solution transform with the same character. $\square$
+
+\section{Topology, mass and index}\label{B:Consequences}
+
+These conclusions distinguish infinitely many congruence classes without an area expansion.
+
+\textbf{Proposition T.} Under Theorem $A_J$, let $\overline H$ denote a compact truncation at a large graphical end section with its smooth boundary marking $m:K\to\partial\overline H$. The resolutions are diffeomorphic to the smoothed boundary of $\overline H\times D^q$. If $\overline H$ is diffeomorphic to $D^5$, they are standard $S^{q+4}$ for every marking. They converge as varifolds with multiplicity one to $J$, with converging areas, and their Morse indices tend to infinity even in the indicated symmetry sector. All sufficiently late members are pairwise non-congruent.
+
+\textbf{Proof.}
+
+\textbf{1. Marking.} By the graph isotopy it suffices to identify the center. The portion up to the end cut is a truncation of $H$ times $S^{q-1}$. Changing a sufficiently large truncation just changes a product collar, as in Proposition R, Step 1. The interpolation is another product collar with labels $(\omega,y)$ unchanged. Beyond it the graph over $J$ has domain diffeomorphic to $K\times D^q$. Use the original join parameter $Z_0$, not the displaced $Z=\cos(u)Z_0$. At the cut $r=2R$ the join radius $r_0(\omega)$ is smooth by the monotone foot change in Proposition G, Step 2. Divide $Z_0$ by its upper radius $\sqrt{1-r_0(\omega)^2}>0$ to get a unit disk. The graph is parametrized smoothly even at $Z_0=0$. Thus the union is
+\[\big(\overline H\times S^{q-1}\big)\ \cup_{(\omega,y)\mapsto(m(\omega),y)}\ \big(K\times D^q\big).\tag{T1}\]
+The smooth structure uses opposite collar coordinates across the seam. This is the rounded product boundary: in the quadrant of the two inward collar parameters replace the two axes near the vertex by a smooth connecting arc tangent to the axes and agreeing with them near its ends. For example, prescribe its unit tangent by a smooth monotone turn through a right angle constant near the endpoints, and translate its endpoints to the axes. Its arc parameter gives precisely the inserted product collar.
+
+\textbf{2. The standard sphere.} If $F:\overline H\to D^5$ is a diffeomorphism, use $F$ on the first piece and $F\circ m$ on the entire $K$ factor of the second. This never extends a prescribed diffeomorphism of $S^4$ over a disk. The model pieces $D^5\times S^{q-1}$ and $S^4\times D^q$ map onto the two regions of the unit sphere via
+\[ (x,y)\mapsto(x/\sqrt2,\sqrt{1-|x|^2/2}\,y),\qquad
+(\omega,z)\mapsto(\sqrt{1-|z|^2/2}\,\omega,z/\sqrt2).\]
+They agree at the seam and are smooth diffeomorphisms on the pieces, with signed seam coordinate $|X|^2-|Z|^2$. One may use the pullbacks of these collars. To see independence of collars, express two collars as flows from the boundary of their inward coordinate vector fields. Interpolate those fields linearly in a common neighborhood; they stay inward transverse. Compactness gives a common short collar for the whole family. Its parameter derivative, composed with the inverse collar at each parameter, is a time-dependent vector field vanishing on the boundary. Cut it off away from a shorter collar and integrate in the family parameter. The resulting diffeomorphism fixes the boundary and identifies the shorter collars. This proves the smooth assertion for (T1).
+
+\textbf{3. Mass.} For $a_0$ small and $t\le a_0$, the area of $M_t^*$ where $|X|\le a_0$ is at most $C a_0^5$. In fact each core or shell of scale $\rho$ has profile volume at most $C\rho^5$ by the uniformly bounded scaled graph charts, including the correction. The lifted orbit factor is bounded by $|S^{q-1}|$. The displacement is $o(\rho)$ and on the neck $|X|$ is comparable to $\rho$, so only scales $\rho\le C a_0$ contribute. Summation gives the bound. The corresponding bound on $J$ follows from its metric in Proposition E. Smooth single-sheet convergence away from $X=0$ therefore gives convergence against every continuous test on the bundle of unoriented tangent planes, by cutting off the tube and sending $a_0\downarrow0$. In particular
+\[|M_t^*|\longrightarrow |J|=|K|\,|S^{q-1}|\int_0^{\pi/2}\sin^4s\cos^{q-1}s\,ds.\]
+
+\textbf{4. Negative directions.} For a minimal hypersurface the second variation is $Q(v)=-\int vLv=\int(|\nabla v|^2-(|A|^2+n)v^2)$ in the sphere. This follows by differentiating the area element $\dot{dA}=-\mathcal H v\,dA$ and using Proposition G, Step 1. Choose a real nonzero $\psi\in C_c^\infty(0,L)$ with $\int |\psi'|^2<\beta^2\int\psi^2$, by stretching any fixed bump to sufficiently large $L$. Use on $J$ the compactly supported speeds
+\[v_\rho=r^{-\eta}\psi(\log(r/\rho))\phi(\omega),\qquad r=\sin s.\]
+Their supports lie in $\rho<r<e^L\rho$. In these coordinates the measure is $r^4(1-r^2)^{(q-2)/2}dr\,dK\,dy$ and the radial inverse metric is $1-r^2$. After division by $|S^{q-1}|$ and the substitution $x=\log(r/\rho)$ the form equals
+\[\int_0^L(1-r^2)^{(q-2)/2}\big[(1-r^2)(\psi'-\eta\psi)^2+(\mu-nr^2)\psi^2\big]\,dx.\]
+As $\rho\downarrow0$ this tends to $\int_0^L((\psi')^2-\beta^2\psi^2)\,dx<0$, since the cross term integrates to zero. For each prescribed integer $m$ choose $m$ fixed sufficiently small disjoint annuli of this kind. Smooth convergence on those compact sets transports their tests to $M_t^*$, with strictly negative quadratic forms for all sufficiently small $t$. The graphs are equivariant, so the transported tests remain in the sector. The supports are disjoint and the span is negative definite. This proves index divergence. Each smooth compact member has finite index by Proposition P. Successively select members of strictly increasing full index. Isometries preserve the full second variation, so this subsequence is pairwise non-congruent.
+
+\textbf{5. Consecutive scales.} In fact $t\max_{M_t^*}|A|\to\max_H|A_H|>0$. The right hand side is finite and attained since curvature tends to zero on the graphical end. It is positive since the negative link eigenvalue excludes a totally geodesic link and the rescaled end converges to its nonflat cone. On each fixed rescaled cap set the convergence follows from Theorem $A_J$ and the orbit curvatures $-\nu(\log f)$, which tend to zero after scaling. Outside a cap cut at a large fixed multiple $B_0t$ the scaled curvatures are bounded by $C/B_0$ for small $t$ by the unit chart bounds and the corrected graph estimate. Let $B_0\to\infty$ to obtain the limit. The ratio of successive maximum curvatures tends to $e^{\pi/\beta}>1$. This proves the stronger assertion. $\square$
+
+\section{Failure of a uniform estimate without axial invariance}\label{B:Axial}
+
+The limiting phase calculation produces actual approximate null fields, not only small angles in a formal matching problem.
+
+\textbf{Proposition U.} On the centers of Proposition G, and also on the minimal graphs of Theorem $A_J$, retain the link character but allow all axial harmonics of degree above any fixed cutoff. Use the analogues $\widehat X,\widehat Y$ of (G6) with all directions measured in charts of diameter comparable to the local scale. Take a maximum over charts in each shell, then the same maximum or sum over shells as in (G6). There is no uniform estimate $\|v\|_{\widehat X}\le C\|Lv\|_{\widehat Y}$ on these spaces, where $L$ is the respective Jacobi operator. This does not assert the existence of an exact kernel in the high degrees.
+
+\textbf{Proof.}
+
+\textbf{1. Choice of phases.} Restrict $j$ to one parity in (G1). Then $\lambda=t^{-i\beta}$ is fixed. Divide the cap dilation by the modulus of its coefficient so that the resulting Jacobi field $D_0$ has unit trace $z_D$. Set $z_*=\lambda z_D$. By (E3) there are degrees $\ell\to\infty$ and unit vectors $z_\ell\in\mathbb R A_{q,\ell}$ with $|z_\ell-z_*|\to0$. Fix one such degree first. Take a real axial harmonic $Y_\ell$ of supremum norm one. Use the separated exterior Jacobi field of Proposition E with coefficient $z_\ell$ multiplying $\phi Y_\ell$. For this fixed degree all exterior estimates may depend on $\ell$.
+
+\textbf{2. Splicing.} On the cap part use $t^{-\eta}D_0(X/t)Y_\ell(y)$. On the exterior use the separated field pulled to the center by the graph parametrization. Continue the two functions across the transition using the common profile foot labels $(r,\omega)$ of the two uncut graphs, and blend with the cutoff of Proposition G. Thus $D_0$ there is evaluated on the uncut cap graph, not at the interpolated point. This gives a smooth field $v_{t,\ell}$, of pure axial degree since all identifications preserve $y$; the outer field is smooth at collapse. At a fixed cap point with $D_0\ne0$ and a maximum point of $|Y_\ell|$ the weighted absolute value is bounded below independently of $\ell,t$. Hence $\|v_{t,\ell}\|_{\widehat X}\ge c_1>0$ for sufficiently small $t$.
+
+On an inner or neck shell of scale $\rho$, use axial sphere coordinates on balls of radius comparable to $\rho$, rescaled to unit size. For each fixed $\ell$ the factors $Y_\ell$ have uniformly bounded scaled norms and differ from their values at the chart centers by $o_\ell(1)$ in $C^{2,\alpha}$ as $\rho\to0$, by smoothness and compactness. Here $o_\ell(1)$ always means convergence for fixed degree, not a limit as $\ell\to\infty$. The separated expansions, Proposition C and the outer foot change of (G5) give $\|v_{t,\ell}\|_{\widehat X}\le C_\ell$. For the differentiated dilation expansion use (C1) through four scaled derivatives in $D_0=(U-rU_r)\langle\nu_H,\nu_K\rangle/|\operatorname{tr}D|$ with $D$ the original dilation. These supply $C^{2,\alpha}$ bounds with a positive saving for its remainder.
+
+\textbf{3. Residual away from the splice.} On the unchanged cap part the extra term in the operator of Proposition G, Step 3, is $f^{-2}\Delta_{S^{q-1}}$. It contributes $-\ell(\ell+q-2)f^{-2}$ on this harmonic. Thus on shell $\rho$ the weighted residual is at most $C_\ell\rho^2$ by the flat cap equation and (G4). The sum is $O_\ell(R^2)$. On the exterior part the scaled Jacobi coefficients pulled back by the normal graph differ from those of $J$ by $O((t/\rho)^h)$ in unit $C^{0,\alpha}$ norms. Indeed the dimensionless graph is this small through three derivatives, and in the axial charts the rescaled metric is uniformly smooth: the orbit factor $f$ is bounded below near the tip and the scaled angular charts cancel the length division. Away from the tip ordinary smooth charts suffice. Thus the exterior sum is $O_\ell((t/R)^h)$ by the exact exterior equation.
+
+\textbf{4. Splice.} With $r=R\xi$, $1\le\xi\le2$, multiply the functions by $R^\eta$. Before blending they equal, up to $o_\ell(1)$ in unit $C^{2,\alpha}$,
+\[\xi^{-\eta}\operatorname{Re}\big(z(R\xi)^{i\beta}\big)\phi\,Y_\ell(y_0),\qquad z=z_*\ \text{or}\ z_\ell,\]
+where $y_0$ is the axial chart center. The two remainders tend to zero since $R\to0$ and $R/t\to\infty$. The scaled operator tends uniformly in these charts to the Euclidean cone Jacobi operator plus the flat axial Laplacian, by (G3) and the smooth rescaled orbit metric in normal coordinates. Both displayed functions solve that equation. Commuting with the fixed cutoff therefore costs at most $C|z_\ell-z_*|+o_\ell(1)$ in the weighted right hand norm; the constant is independent of $\ell$ since $|Y_\ell(y_0)|\le1$. Only boundedly many shells meet the splice. It follows that
+\[\limsup_{j\to\infty\text{ in the chosen parity}}\|L_t v_{t,\ell}\|_{\widehat Y}\le C|z_\ell-z_*|.\]
+
+\textbf{5. Corrected surfaces and order of limits.} Transfer the test by the invariant normal graph of Theorem $A_J$. Its scaled height has $C^{2,\alpha}$ norm at most $o(1)(t/\rho)^h$ on each piece, also in full charts by axial invariance. In these identifications the unit Jacobi coefficients change by at most this order in $C^{0,\alpha}$, since the metric, its first derivatives and the second fundamental form depend smoothly on the first two immersion derivatives. Norms using the pulled back unit charts remain uniformly equivalent. The extra error is at most $o(1)C_\ell\sum_\rho(t/\rho)^h=o_\ell(1)$, with the sum over dyadic pieces. For each successive degree choose $j$ sufficiently large of the prescribed parity to make all vanishing errors small for that degree. The positive lower bound of Step 2 and the phase convergence of Step 1 contradict any uniform estimate on either family. $\square$
+
+\section{Other transverse dimensions}\label{B:Dimension}
+
+The same hypotheses have a direct form for a four-dimensional cap.
+
+\textbf{Corollary D.} For any fixed integer $d\ge3$ use $K^{d-1}\subset S^d$, $H^d\subset\mathbb R^{d+1}$, $h=d/2$, $\eta=h-1$, $n=d+q-1$. Impose (C1), injective cap trace, one represented eigenfunction below $-\eta^2$ up to real multiples and no threshold. In place of the two further exclusions in Proposition E exclude precisely
+\[\mu=(1-2j)(d-1-2j),\qquad j\in\mathbb Z_{\ge0},\quad 1-2j>-\eta.\tag{D1}\]
+Then the conclusions of Theorem $A_J$ and Proposition T hold with dimensions $d,q,n$. In particular, in dimension $d=4$, for a cap satisfying (C1) with injective cap trace whose large truncations are standard disks, a simple unique low eigenvalue below $-1$ and exclusions $-1,3$ suffice for infinitely many pairwise non-congruent minimal standard $S^{q+3}\subset S^{q+4}$, for every fixed $q\ge2$.
+
+\textbf{Proof.}
+
+\textbf{1. Separation.} In Proposition E the link volume factor becomes $\sin^{d-1}s$; the drift is $(d-1)\cot s-(q-1)\tan s$. Under $x=\cos^2s$ the coefficient of $u_x$ is still $q/2-(n+1)x/2$. Now $\zeta(\zeta+d-2)=\mu$. With $a,b,c$ of E in the new dimensions the remaining equation has $c-a-b=-\zeta-\eta$. Thus the connection proof gives (E1) and (E3) unchanged for $\zeta=-\eta+i\beta$. For the good real root $\zeta=-\eta+\sqrt{\eta^2+\mu}$ one still has $b>0$ since $n>\eta$. At $\ell=0$ termination is exactly (D1). When $d=4$, the root $-1$ is the threshold, not an additional good root. Only $1$ survives, giving $3$.
+
+\textbf{2. Kernel and inverse.} Cone conjugation replaces $4\partial_r/r$ by $(d-1)\partial_r/r$ before conjugation, giving exactly $\partial_x^2-(B+\eta^2)$ afterwards with $x=\log r$. The flux power in Proposition C is $d-2-2\eta=0$, and the dilation trace remains $(h-i\beta)a$. The profile conformal power in Proposition G is $2(q-1)/d$. The metric, graph conversion and quadratic bounds are dimension independent in form. Use $R=t^{(h+1)/(h+2)}$ instead of the power in (G1). Then $R^{h+2}t^{-h}=t$, $t/R\to0$, and all terms of the residual estimate vanish. The shell costs are still $\rho^h$ times scaled errors and $\sum\rho^{-h}=O(t^{-h})$. The integrable neck errors are $r^2+(t/r)^h$. Thus Steps 1–5 of Theorem $A_J$ apply with these exponents, since the same trace comparison excludes the end limits and the remaining cylinder has no threshold.
+
+\textbf{3. Consequences.} In (T1) use $D^d$ in place of $D^5$. If the truncation is a disk, the same collar argument gives $S^{d+q-1}$; in general the topology is that of the smoothed product boundary, as in Proposition T. The tube mass is bounded by $Ca_0^d$ and the radial measure becomes $r^{d-1}(1-r^2)^{(q-2)/2}dr$. The identity $d-2-2\eta=0$ recovers the very same negative log-interval limit in Proposition T. This proves the corollary. $\square$
+
+\section{Comparison with the literature}\label{B:literature}
+
+These are comparisons, not inputs into the proof. The verified statements below do not give the prescribed unstable join implication for a general signed link and disk. This is not a claim of priority.
+
+\begin{enumerate}[label=\arabic*.]
+\item A. Carlotto, \emph{Minimal hyperspheres of arbitrarily large Morse index}, arXiv:1504.02066v1, §2, Theorem 2.12 and the following paragraph. In the round four-sphere the $O(2)\times O(2)$ action on two planes fixes a real coordinate. The theorem records the odd-crossing minimal embeddings of $S^3$ and smooth graphical convergence to the Clifford football away from the two poles. This is the suspension case with isolated singularities. The source attributes the construction to Hsiang. The comparison here is to Carlotto's statement, not a quotation of the original paper.
+\item A. Carlotto and M. B. Schulz, \emph{Minimal hypertori in the four-dimensional sphere}, arXiv:2109.11768, Appendix A, Theorem A.1 and the calculation preceding (A.1). The three orthogonal blocks give a spherical octant. At block size two the orbit volume is $4\pi^3\sin^2r\cos r\sin(2\theta)$. This is a positive-dimensional corner-orbit example of the same volume reduction. The theorem gives a minimal embedding of $T^4$ in $S^5$ by a closed orbit-space trajectory. It is not a sequence filling a prescribed singular join by a disk.
+\item O. Agudelo and M. Rizzi, \emph{The Jacobi operator of some special minimal hypersurfaces}, arXiv:2408.08728v1, Theorems 1.4–1.5. The setting is the $O(m)\times O(n)$ Lawson profiles in Euclidean space, $m,n\ge2$, $m+n\le7$. The latter theorem gives infinite Morse index for the profiles of the former. There is a literal normalization problem in the former statement: the second and fourth items simultaneously require infinitely many intersections with the cone and distance one from that cone. The distance of intersecting sets is zero. We use neither statement to assert existence. The product link in this setting is not the boundary of a disk.
+\item Qin–Wang–Zhou, \emph{Chern's spherical Bernstein problem in odd dimensions}, arXiv:2612.11652, Theorem A. For every even $k\ge4$ the theorem gives a nonequatorial embedded minimal $S^{k+4}\subset S^{k+5}$ invariant under $SO(3)\times O(k)$ with a complementary-component exchanging involution. This is an existence theorem, not a sequence at fixed $k$ converging to a given join.
+\end{enumerate}
+
+The special-function calculation, including the connection formula at the oscillatory exponent and the test at integral real exponent differences, is proved directly in Proposition E, Steps 2–4. Proposition P supplies the compact spectral and local elliptic arguments. The single-orbit specialization of Theorem A is proved in Propositions G and C and Theorem $A_J$ using the same one-channel hypothesis as Corollary C of the transverse gluing theorem. No result concerning the degree construction or a varying cap is needed.
+
+No theorem of Hsiang I–II or Hsiang–Sterling III is used as a premise. The historical comparison in item 1 is limited to the formulation verified in Carlotto.
+
+\end{document}

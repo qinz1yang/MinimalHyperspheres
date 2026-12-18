@@ -1,0 +1,522 @@
+\documentclass[10pt]{amsart}
+\usepackage{times}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Sym}{\mathrm{Sym}_0(3)}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\V}{\mathcal V}
+
+\begin{document}
+
+\title[Prescribed smoothings at oscillatory cones]{Prescribed smoothings of minimal hypersurfaces at oscillatory cones, and infinitely many minimal hyperspheres}
+\author{}
+\date{}
+
+\begin{abstract}
+Let $\Sigma$ be a minimal hypersurface, in a fixed Riemannian metric, with isolated conical singularities whose tangent cones are unstable in the sense that their Jacobi fields oscillate. Given a Euclidean minimal filling of each tangent cone, the question is whether the singularities can be replaced by rescaled copies of these fillings without changing the metric or the boundary. The answer is governed by the oscillatory coefficients of Jacobi fields: those of the Jacobi fields of the exterior $\Sigma$ vanishing on its boundary form a Lagrangian subspace $E$ of a finite-dimensional symplectic space, those of the fillings form a Lagrangian subspace $D$, and rescaling a filling by $t$ rotates its end coefficient and $D$ by $t^{-i\beta}$. If the rotated end coefficients approach $E$ while the rotated $D$ stays uniformly transverse to $E$, the singularities can be smoothed with the prescribed fillings. Conversely, for smoothings with the same boundary and comparable scales that are uniformly graphical along the necks, the rotated end coefficients approach $E$. The area and the Morse index of the smoothings have explicit asymptotics. For a spherical join $K*\Sph^{q-1}\subset\Sph^{q+5}$ the same principle, applied in the quotient by $O(q)$, turns one filling of the five-dimensional cone over $K$ whose truncations are disks, under a spectral and a nondegeneracy condition, into infinitely many minimal hyperspheres in $\Sph^{q+5}$ for every $q\ge2$. With a filling constructed by a computer-assisted proof, this gives infinitely many pairwise non-congruent embedded minimal hyperspheres in $\Sph^N$ for every $N\ge4$, the round-sphere case of a question of Hsiang, Hsiang and Tomter.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Throughout, $\Sph^m$ denotes the unit round sphere and $S^m$ the standard smooth sphere. A \emph{minimal hypersphere} in $\Sph^N$ is a smooth embedded minimal hypersurface diffeomorphic to $S^{N-1}$.
+
+Singular minimal hypersurfaces arise as limits of smooth ones and as critical points produced by variational methods. A singular point whose tangent cone $C(L)$ is unstable carries Jacobi fields that oscillate in $\log r$, and these oscillations suggest that the singularity can be smoothed in infinitely many ways. Hsiang's minimal hyperspheres \cite{H1,H2} are the classical instance: their generating curves in a two-dimensional orbit space oscillate about the curve generating an unstable minimal cone. This note develops the following principle for such singular points. One first prescribes the replacement, namely a Euclidean minimal hypersurface asymptotic to the tangent cone, called a \emph{filling}, and then asks for which scales it can be inserted into the given hypersurface, in the original metric and with the original boundary. The answer is a finite-dimensional matching condition between oscillatory Jacobi data of the singular hypersurface and of the filling.
+
+Let $L^{d-1}\subset\Sph^d$ be a closed embedded minimal hypersurface, $d\ge3$, and $C(L)=\{r\omega:r>0,\ \omega\in L\}$ its cone. Put
+\[
+ B_L=-\Delta_L-|A_L|^2,\qquad \eta=\frac{d-2}2,
+\]
+where $A_L$ is the second fundamental form of $L$ in $\Sph^d$. A function $r^{\gamma}\phi$ with $B_L\phi=\mu\phi$ is a Jacobi field on $C(L)$ if and only if $\gamma^2+(d-2)\gamma=\mu$. The value $\mu=-\eta^2$ is \emph{critical}. An eigenvalue $\mu_j<-\eta^2$ gives the complex exponents $-\eta\pm i\beta_j$, $\beta_j=\sqrt{-\eta^2-\mu_j}$, and the real Jacobi fields
+\[
+ r^{-\eta}\Re(z\,r^{i\beta_j})\phi_j,\qquad z\in\C.
+\]
+The cone is called \emph{oscillatory} if such an eigenvalue exists; this is the case exactly when $C(L)$ is unstable. Let $\V\cong\C^m$ collect one complex coefficient $z_j$ for each eigenfunction below the critical value, counted with multiplicity, and give $\V$ the real symplectic form
+\[
+ \Omega(z,y)=\sum_j\beta_j\Im(\bar z_jy_j).
+\]
+If no eigenvalue of $B_L$ equals $-\eta^2$, a Jacobi field $u$ that is $O(r^{-\eta})$ near the singular point has an expansion $u=r^{-\eta}\Re\sum_j z_jr^{i\beta_j}\phi_j+O(r^{-\eta+\epsilon})$, $\epsilon>0$, and $(z_j)\in\V$ is its \emph{oscillatory coefficient}. The same holds at the end of a filling, with $O(r^{-\eta-\epsilon})$. Green's formula and solvability in weighted spaces show that, on a compact hypersurface whose only singular point is this one, the oscillatory coefficients of all such Jacobi fields vanishing on the boundary form a Lagrangian subspace $E\subset\V$, and those on a filling form a Lagrangian subspace $D\subset\V$ (Lemma~\ref{lem:lagrangian}).
+
+If a filling $H$ has end $r^{-\eta}\Re\sum_ja_jr^{i\beta_j}\phi_j+\dots$ with $a\in\V$, then the dilated filling $tH$ has end coefficient $t^{d/2}R(t)a$, where
+\[
+ R(t)z=(t^{-i\beta_j}z_j)_j,
+\]
+and its Jacobi fields have oscillatory coefficients $R(t)D$. As $t\to0$ the data of the filling rotate, while $E$ is fixed.
+
+The first main result gives sufficient and necessary conditions for a prescribed smoothing. It is stated precisely in Section~\ref{sec:matching}, including several singular points, a weight, and symmetry.
+
+\begin{maintheorem}\label{thmA}
+Let $\Sigma$ be a compact minimal hypersurface in a Riemannian manifold, smooth and embedded up to its boundary except at one interior point $p$, where it is asymptotic to an oscillatory cone $C(L)$ with no eigenvalue of $B_L$ equal to $-\eta^2$. Let $H$ be a filling of $C(L)$ with end coefficient $a\ne0$. Assume that on $\Sigma$ and on $H$ the only admissible Jacobi field (Section~\ref{sec:jacobi}; on $\Sigma$ it vanishes on the boundary) with zero oscillatory coefficient is zero.
+\begin{enumerate}
+\item If $t\to0$ along a sequence with $\dist(R(t)a,E)\to0$, and $E$ and $R(t)D$ remain uniformly transverse, then for all late members there are smooth embedded minimal hypersurfaces $M_t$, in the same metric and with the same boundary, that converge to $\Sigma$ smoothly with multiplicity one away from $p$ and satisfy $t^{-1}(M_t-p)\to H$ smoothly on compact sets in normal coordinates at $p$.
+\item Conversely, let $M_t$, $t\to0$, be smooth embedded minimal hypersurfaces in the same metric and with the same boundary that converge to $\Sigma$ smoothly with multiplicity one up to the boundary away from $p$, with $t^{-1}(M_t-p)\to H$ smoothly with multiplicity one on compact sets. Suppose that for every large $K$ and small $t$ the part of $M_t$ over the region of $\Sigma$ at distance at least $Kt$ from $p$ is a single normal graph over $\Sigma$ with height $u_t$, the rest of $M_t$ being a compact piece near $p$, and that
+\[
+ \lim_{K\to\infty}\limsup_{t\to0}\sup_{Kt\le r\le r_0}r^{-1}[u_t]_r=0,
+\]
+where, for a fixed $\alpha\in(0,1)$, $[u]_r$ is the $C^{2,\alpha}$ norm of $u$ on the part of $\Sigma$ in the annulus $\{r\le|x|\le2r\}$ of normal coordinates at $p$, rescaled to unit size without rescaling the values of $u$. Then $\dist(R(t)a,E)\to0$.
+\item The hypersurfaces in (1) satisfy, with the index taken for normal variations vanishing on the boundary,
+\[
+ |\Sigma|-|M_t|=\frac{t^d}{2d}\sum_j\beta_j^2|a_j|^2+o(t^d),\qquad
+ \ind M_t=\frac{|\log t|}{\pi}\sum_j\beta_j+O(1).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+When the matching is tangent, a degree version replaces transversality (Theorem~\ref{thm:degree}). For a single oscillatory eigenfunction the matching is a phase condition and has an explicit solution. Dilation of $H$ is a Jacobi field with coefficient $(d/2-i\beta)a$, so $D=\R(d/2-i\beta)a$; if $E=\R b$, the condition $t^{-i\beta}a\in\R b$ holds exactly for
+\begin{equation}\label{eq:scales}
+ t_j=\exp\Big(\frac{\arg a-\arg b-j\pi}{\beta}\Big),\qquad j\in\mathbb Z,
+\end{equation}
+and at these scales the sine of the angle between $E$ and $R(t_j)D$ is $\beta/\sqrt{d^2/4+\beta^2}$. Thus, under the hypotheses of Theorem~\ref{thmA}, every filling with $a\ne0$ of a one-channel oscillatory point gives a geometric sequence of smoothings with ratio $e^{-\pi/\beta}$ (Corollary~\ref{cor:onechannel}).
+
+A singular set of positive dimension can be treated as an isolated singular point of a quotient. The basic example is the spherical join. For a closed minimal hypersurface $K^4\subset\Sph^5$ and $q\ge2$, the set
+\[
+ J_q=K*\Sph^{q-1}=\{(\sin s\,\omega,\cos s\,y):0\le s\le\pi/2,\ \omega\in K,\ y\in\Sph^{q-1}\}=\big(\overline{C(K)}\times\R^q\big)\cap\Sph^{q+5},
+\]
+where $\overline{C(K)}=C(K)\cup\{0\}$, is a minimal hypersurface of $\Sph^{q+5}\subset\R^6\oplus\R^q$. If $K$ is not a great sphere, $J_q$ is singular along the great sphere $\{0\}\times\Sph^{q-1}$, where its tangent cone is $\overline{C(K)}\times\R^{q-1}$. In the quotient by $O(q)$ this singular set is a single point, the quotient metric and orbit volume are smooth there, and near this point the quotient of $J_q$ agrees with the cone $\overline{C(K)}$ near its vertex. Theorem~\ref{thmA} then applies with $d=5$. The exterior Jacobi fields are hypergeometric functions, and their oscillatory coefficient is explicit.
+
+\begin{maintheorem}\label{thmB}
+Let $G\subset O(6)$ be compact and let $K^4\subset\Sph^5$ be a $G$-invariant closed embedded minimal hypersurface whose unit normal transforms under $G$ by a character $\chi$. Suppose that on functions transforming by $\chi$ the operator $B_K$ has exactly one eigenvalue $\mu<-9/4$, counted with multiplicity, and that none of $-9/4,-2,4$ is an eigenvalue. Let $H^5\subset\R^6$ be a $G$-invariant filling of $C(K)$ whose end coefficient $a$ is nonzero, without nonzero Jacobi fields transforming by $\chi$ of order $O(r^{-3/2})$ with zero oscillatory coefficient, and whose large compact truncations are diffeomorphic to the closed ball $D^5$. Then for every $q\ge2$ the sphere $\Sph^{q+5}$ contains a sequence $M_j$ of $G\times O(q)$-invariant minimal hyperspheres with the following properties: $M_j$ converges to $J_q$ smoothly with multiplicity one away from $\{0\}\times\Sph^{q-1}$; near that set it is modelled on $t_jH\times\Sph^{q-1}$ with $t_j$ given by \eqref{eq:scales} for
+\[
+ b=b_q=\frac{2\,\Gamma(q/2)\,\Gamma(-i\beta)}{\Gamma\big(\tfrac{-5/2-i\beta}{2}\big)\,\Gamma\big(\tfrac{q+5/2-i\beta}{2}\big)},\qquad \beta=\sqrt{-9/4-\mu};
+\]
+the areas converge to $|J_q|$; the Morse indices tend to infinity; and all sufficiently late members are pairwise non-congruent.
+\end{maintheorem}
+
+The hypotheses concern only the five-dimensional cone $C(K)$ and do not depend on $q$. The excluded eigenvalues $-2$ and $4$ are those for which $J_q$ has nonzero invariant Jacobi fields of order $O(r^{-3/2})$ at the singular set with zero oscillatory coefficient. The topology of $M_j$ is that of the boundary of $\overline H\times D^q$, where $\overline H$ is a large compact truncation; this is $S^{q+4}$ when $\overline H$ is a disk. The invariance under $O(q)$ is used in an essential way: in the channel of $\mu$, the oscillatory coefficients of the regular exterior Jacobi fields of axial degree $\ell$ have phases $\arg\Gamma(-i\beta)+\beta\log(\ell/2)+o(1)$, which approach every line, and the linearized operators on all axial degrees have no inverse bounded uniformly in the scaled H\"older norms (Proposition~U of the proof of Theorem~\ref{thmB}).
+
+Hsiang, Hsiang and Tomter \cite[Problem~2, p.~287]{HHT} asked whether every simply connected compact symmetric space of dimension at least four contains infinitely many congruence classes of embedded (or immersed) minimal hyperspheres. The remark after \cite[Theorem~1]{HHT} discusses round spheres and lists $N=4,5,6,7,8,10,12,14$ as the dimensions in which infinitely many embedded examples were known from \cite{H1,H2}; see also \cite[\S1]{HT}. Hsiang and Tomter \cite[Main Theorem]{HT} constructed infinitely many non-congruent minimal immersions of $S^{N-1}$ into $\Sph^N$ for every $N\ge4$. A single non-equatorial minimal hypersphere exists in every $\Sph^N$, $N\ge4$: for even $N$ by Tomter \cite{T}, and for the remaining odd $N\ge9$ by \cite[Theorem~A]{QWZ}.
+
+\begin{question}\label{q:hht}
+Does $\Sph^N$ contain infinitely many pairwise non-congruent minimal hyperspheres for every $N\ge4$?
+\end{question}
+
+In Hsiang's families the oscillation takes place about a cone whose dimension grows with $N$, and the required instability of this cone holds only in the dimensions listed above \cite[pp.~189--190]{T}, \cite[\S\S2--3]{HT}. In Theorem~\ref{thmB} the oscillation takes place about the fixed five-dimensional cone $C(K)$, for every $N=q+5$.
+
+Let $V=\Sym$ be the space of traceless symmetric real $3\times3$ matrices with $\langle X,Y\rangle=\tr(XY)$, and $\R^6=V\oplus\R$. Let $G$ be the group generated by conjugation $X\mapsto QXQ^{T}$, $Q\in SO(3)$, acting trivially on $\R$, and by the antipodal map $\sigma=-\mathrm{id}$. A two-sided $G$-invariant hypersurface is \emph{signed} if $\sigma$ reverses its unit normal, and a function on it is \emph{signed} if it is $SO(3)$-invariant and odd under $\sigma$. Normal variations through $G$-invariant hypersurfaces are exactly those with signed normal speed. The same group acting on $\R^6\oplus\R^q$ appears in \cite{QWZ}.
+
+\begin{maintheorem}\label{thmC}
+There are a signed minimal hypersphere $K\subset\Sph^5$ and a signed filling $H\subset\R^6$ of $C(K)$ satisfying the hypotheses of Theorem~\ref{thmB}. Consequently, for every $N\ge4$ the sphere $\Sph^N$ contains infinitely many pairwise non-congruent minimal hyperspheres; for $N\ge7$ they can be chosen invariant under $SO(3)\times O(N-5)$ and with Morse index tending to infinity.
+\end{maintheorem}
+
+For $N=4,5,6$ the conclusion is Hsiang's, and Section~\ref{sec:proofC} gives a short proof by his shooting method. The link $K$ is generated by a curve in a two-dimensional orbit space; its existence and the two inequalities $\mu_1<-9/4$ and $\mu_2>4$ on signed functions are proved by Sturm comparison along the curve, with the zero counts verified by computer in interval arithmetic. The filling $H$ is diffeomorphic to $\R^5$, tangent to $V$ at the origin, and asymptotic to $C(K)$. It is obtained by perturbing an explicit approximate solution with small mean curvature, using a linear estimate on a cylinder proved by hand and coefficient bounds verified by computer. Interval arithmetic is a standard tool of computer-assisted proofs \cite{Tu}.
+
+Section~\ref{sec:jacobi} describes Jacobi fields near an oscillatory cone. Section~\ref{sec:matching} states and outlines the proof of the matching theorem with its converse, the degree version, and the area and index asymptotics. Section~\ref{sec:joins} proves Theorem~\ref{thmB}. Sections~\ref{sec:link} and~\ref{sec:disk} construct $K$ and $H$, and Section~\ref{sec:proofC} completes the proof of Theorem~\ref{thmC}. Complete proofs of every step are in the files accompanying this paper.
+
+\section{Jacobi fields near an oscillatory cone}\label{sec:jacobi}
+
+This section defines oscillatory coefficients and shows that they form Lagrangian subspaces. Fix $L$, $B_L$, $\eta$ as in the introduction, and a real orthonormal eigenbasis $\phi_j$ of $B_L$ with eigenvalues $\mu_j$. Assume that no $\mu_j$ equals $-\eta^2$, and let $\mu_1,\dots,\mu_m$ be those below $-\eta^2$, with $\beta_j=\sqrt{-\eta^2-\mu_j}$. With $x=\log r$ and $W=r^\eta u$, the Jacobi operator of the cone is
+\begin{equation}\label{eq:conejacobi}
+ \Delta_{C(L)}u+|A_{C(L)}|^2u=r^{-\eta-2}\big(\partial_x^2-B_L-\eta^2\big)W,
+\end{equation}
+since $\Delta_{C(L)}=\partial_r^2+(d-1)r^{-1}\partial_r+r^{-2}\Delta_L$ and $|A_{C(L)}|^2=r^{-2}|A_L|^2$. Thus each component $W_j=\int_LW\phi_j$ with $j\le m$ solves $W_j''+\beta_j^2W_j=0$, while the other components are combinations of $e^{\pm\gamma_jx}$, $\gamma_j=\sqrt{\eta^2+\mu_j}>0$. Put
+\[
+ T(z)=r^{-\eta}\Re\sum_{j=1}^m z_jr^{i\beta_j}\phi_j,\qquad z\in\V=\C^m.
+\]
+
+A \emph{filling} of $C(L)$ is a smooth complete properly embedded two-sided minimal hypersurface $H\subset\R^{d+1}$ without boundary which, outside a compact set, is a single normal graph $\{r\omega+U(r,\omega)\nu_L(\omega)\}$ over $C(L)$ with
+\[
+ U=T(a)+O(r^{-\eta-\epsilon}),\qquad \epsilon>0,
+\]
+in the sense that the functions $y\mapsto(U-T(a))(\rho y)$ on the unit annulus $\{1\le|y|\le2\}$ have $C^4$ norm $O(\rho^{-\eta-\epsilon})$ as $\rho\to\infty$. The vector $a\in\V$ is the \emph{end coefficient} of $H$. Similarly, a minimal hypersurface $\Sigma$ in a Riemannian manifold is \emph{asymptotic to $C(L)$} at an interior point $p$ if, in normal coordinates at $p$, it is a normal graph over $C(L)$ of a function $f$ such that $y\mapsto\rho^{-1}f(\rho y)$ has $C^4$ norm $O(\rho^\epsilon)$ on the unit annulus as $\rho\to0$. In this section $\Sigma$ is compact, smooth up to its boundary except at the single interior point $p$, where it is asymptotic to $C(L)$. For such $\Sigma$ and a filling $H$, a Jacobi field is \emph{admissible} if it is $O(r^{-\eta})$ near $p$, respectively near infinity, and, on $\Sigma$, vanishes on the boundary.
+
+\begin{lemma}\label{lem:lagrangian}
+Every admissible Jacobi field $u$ on $\Sigma$ has an expansion $u=T(z)+O(r^{-\eta+\epsilon'})$ near $p$, and every admissible Jacobi field on $H$ has an expansion $u=T(z)+O(r^{-\eta-\epsilon'})$ near infinity, for some $\epsilon'>0$, with all scaled derivatives. The sets $E$ and $D$ of the coefficients $z$ so obtained are Lagrangian subspaces of $(\V,\Omega)$; in particular $\dim_\R E=\dim_\R D=m$. If the maps $u\mapsto z$ are injective, the spaces of admissible Jacobi fields on $\Sigma$ and on $H$ have dimension $m$.
+\end{lemma}
+
+\begin{proof}[Outline]
+The expansion follows from \eqref{eq:conejacobi} and the decay of the coefficient errors: the operator is Fredholm on exponentially weighted spaces with a small weight of either sign, since no exponent has real part $-\eta$ except the oscillatory ones, and comparing the two weights separates the oscillatory part. For two admissible fields $u,v$ with coefficients $z,y$, the flux in Green's formula through $\{r=\epsilon\}$, in the direction of increasing $\log r$, is
+\[
+ \int_L\big(W_u\partial_xW_v-W_v\partial_xW_u\big)+o(1)=-\Omega(z,y)+o(1),
+\]
+because $W_u\partial_xW_v-W_v\partial_xW_u=-\beta\Im(\bar zy)$ for $W_u=\Re(ze^{i\beta x})$, $W_v=\Re(ye^{i\beta x})$. Green's formula on $\Sigma\cap\{r\ge\epsilon\}$, whose other boundary is $\partial\Sigma$, where both fields vanish, and the same computation on $H\cap\{r\le1/\epsilon\}$, which has no other boundary, show that this flux vanishes. Hence $E$ and $D$ are isotropic. Maximality follows by solving, in the space with the opposite small weight, for a correction of a cut-off model field with prescribed coefficient in $E^\Omega$; the obstruction space is paired with the admissible fields by the same flux identity. With several singular points the same argument applies to the joint coefficients in $\bigoplus_i\V_i$ with the form $\sum_iw(p_i)\Omega_i$.
+\end{proof}
+
+The next lemma identifies the Jacobi fields of a filling with one oscillatory eigenfunction.
+
+\begin{lemma}\label{lem:dilation}
+Let $H$ be a filling with end coefficient $a$. The dilation field $X\cdot\nu_H$ is an admissible Jacobi field with oscillatory coefficient $(d/2-i\beta_j)a_j$ in each component. If $m=1$, $a\ne0$ and the coefficient map on $H$ is injective, then $D=\R(d/2-i\beta)a$.
+\end{lemma}
+
+\begin{proof}
+The hypersurfaces $\lambda H$ are minimal, so $\frac{d}{d\lambda}|_{\lambda=1}$ of their normal displacement is a Jacobi field. The height of $\lambda H$ is $\lambda U(r/\lambda,\omega)$, with derivative $U-rU_r$ at $\lambda=1$; the normal speed of the dilation is $(U-rU_r)\langle\nu_L,\nu_H\rangle$, where $\langle\nu_L,\nu_H\rangle=1+O(r^{-d})$ since the scaled slope of $U$ is $O(r^{-d/2})$; and $U-rU_r=r^{-\eta}\Re\big((1+\eta-i\beta)ar^{i\beta}\big)\phi+\dots$ with $1+\eta=d/2$. If $m=1$, then $D$ is a real line by Lemma~\ref{lem:lagrangian}, and it contains $(d/2-i\beta)a\ne0$.
+\end{proof}
+
+\section{The matching theorem}\label{sec:matching}
+
+This section states the general matching theorem and outlines its proof. The setting allows a smooth positive density $w$, so that it applies to quotients by isometric group actions, where $w$ is the orbit volume. Let $(M^{d+1},g)$ be a Riemannian manifold, $d\ge3$, and let $\Sigma\subset M$ be compact, critical for the weighted area $|\Sigma|_w=\int_\Sigma w\,dA$, smooth and embedded up to its boundary except at finitely many interior points $p_1,\dots,p_k$, where it is asymptotic to cones $C(L_i)$. If $\Sigma$ is one-sided, its Jacobi fields are normal sections, written in compatible normal frames near the $p_i$. Let $H_i$ be fillings of $C(L_i)$ with nonzero end coefficients $a_i$. Let $\V=\bigoplus_i\V_i$, with symplectic form $\sum_iw(p_i)\Omega_i$, let $E\subset\V$ be the coefficients of admissible Jacobi fields on $\Sigma$, and $D=\bigoplus_iD_i$. A compact group of isometries preserving all data and acting on normal speeds by a character may be added; then all spaces are taken in the corresponding sector, markings, scales and parameters at singular points in one orbit are transported by the group, and in the setting of Remark~\ref{rem:quotient} the group is required to normalize the group of the quotient. A \emph{smoothing} of $\Sigma$ with the fillings $H_i$ is a sequence of smooth embedded $w$-minimal hypersurfaces with the boundary of $\Sigma$ that converge to $\Sigma$ smoothly with multiplicity one away from the $p_i$ and, after rescaling at $p_i$ by suitable scales $s_i\to0$, to $H_i$.
+
+\begin{theorem}[transverse matching]\label{thm:transverse}
+Assume that no eigenvalue of any $B_{L_i}$ in the sector equals $-\eta^2$, and that the coefficient maps on $\Sigma$ and on every $H_i$ are injective. Let $t\to0$ along a sequence, and $s_i=b_it$ with $b_i\in[c_1,c_2]\subset(0,\infty)$. Suppose
+\[
+ \dist\big((b_i^{d/2}R_i(s_i)a_i)_i,E\big)\to0,\qquad |v-w|\ge c\,(|v|+|w|)\quad\text{for }v\in E,\ w\in\textstyle\bigoplus_iR_i(s_i)D_i,
+\]
+with $c>0$ fixed. Then every late member of the sequence has a smooth embedded $w$-minimal hypersurface $M_t$ with the same boundary such that $M_t\to\Sigma$ smoothly with multiplicity one on compact sets away from the $p_i$, and $s_i^{-1}(M_t-p_i)\to H_i$ smoothly on compact sets in normal coordinates at $p_i$. No area is lost in the limit. In the sector, $M_t$ is nondegenerate and unique in a ball of radius $c't^{d/2}$ around the approximate solution.
+\end{theorem}
+
+\begin{remark}\label{rem:quotient}
+The theorem holds verbatim when $M$ is the quotient of a manifold by a compact group of isometries near principal orbits, with $w$ the orbit volume, the points $p_i$ are principal orbits, and elsewhere $\Sigma$ is a smooth invariant hypersurface upstairs, possibly meeting non-principal orbits. The fillings are then attached along the orbits, and the convergence at $p_i$ is a statement about the transverse profiles. All variations are then invariant under the group of the quotient. This is the form used in Section~\ref{sec:joins}.
+\end{remark}
+
+In the case of one point and one channel the conditions are explicit.
+
+\begin{corollary}\label{cor:onechannel}
+Let $k=1$ and $m=1$, and assume the hypotheses of Theorem~\ref{thm:transverse} on eigenvalues and injectivity, with $a\ne0$. Then $E=\R b$ for some $b\ne0$, and for all sufficiently large integers $j$ there is a smoothing $M_j$ as in Theorem~\ref{thm:transverse} at the scales $t_j$ of \eqref{eq:scales}. In particular $t_{j+1}/t_j=e^{-\pi/\beta}$.
+\end{corollary}
+
+\begin{proof}
+By Lemmas~\ref{lem:lagrangian} and~\ref{lem:dilation}, $E=\R b$ and $D=\R(d/2-i\beta)a$. At $t=t_j$ one has $t^{-i\beta}a\in\R b$, so the matching holds exactly, and $R(t)D=\R(d/2-i\beta)t^{-i\beta}a$ makes with $E$ the acute angle whose sine is $|\sin\arg(d/2-i\beta)|=\beta/\sqrt{d^2/4+\beta^2}$. Apply Theorem~\ref{thm:transverse} with $b_1=1$.
+\end{proof}
+
+\begin{proof}[Outline of the proof of Theorem~\ref{thm:transverse}]
+For simplicity take one point $p$, $b_1=1$, and write $z=R(t)a$.
+
+The approximate solution is built as follows. Let $\pi:\V\to\V/E$ be the quotient and let $v^E$ be the admissible Jacobi field on $\Sigma$ with coefficient in $E$ closest to $z$. Inside the radius $\rho_0=t^{\kappa}$, with $d/(d+\epsilon)<\kappa<1$, take $tH$; outside $2\rho_0$ take the normal graph of $t^{d/2}v^E$ over $\Sigma$; on $[\rho_0,2\rho_0]$ interpolate the two heights over the common cone. Both heights equal $t^{d/2}T(z)$ to leading order on the overlap, so the mean curvature of the approximate solution $M^0_t$ is $o(t^{d/2})$ in the norm below.
+
+The norms are defined on a decomposition of $M^0_t$ into the compact part of $\Sigma$, dyadic annuli of radius $\rho$ around $p$, and the rescaled compact part of $tH$, each of scale $\rho_D$:
+\[
+ \|u\|_X=\max_D\rho_D^{\eta}\,[u]_{C^{2,\alpha}(D)},\qquad \|f\|_Y=\sum_D\rho_D^{\eta+2}\,[f]_{C^{0,\alpha}(D)},
+\]
+with Hölder norms in rescaled unit charts. The target norm is a sum over the annuli rather than a maximum. A maximum would not suffice: on a neck of logarithmic length $\ell$ the resonant forcing $\ell^{-1}\cos(\beta x)$ has the response $x\sin(\beta x)/(2\beta\ell)$, which is of order one.
+
+The linear estimate is the main step. On the neck put $W=r^\eta u$ and, for each oscillatory component,
+\[
+ Z_j(x)=e^{-i\beta_jx}\Big(W_j+\frac{W_j'}{i\beta_j}\Big),\qquad Z_j'=\frac{e^{-i\beta_jx}}{i\beta_j}\big(W_j''+\beta_j^2W_j\big).
+\]
+For an exact oscillation $Z_j$ is its complex coefficient. Let $\epsilon>0$ be smaller than the decay rates of the metric, of $\Sigma$ and of $H$. Integrating $Z_j'$ across the neck gives, for $\|u\|_X\le1$,
+\[
+ \sup_{x,y\in[\log(Kt),\log\delta]}|Z_j(x)-Z_j(y)|\le C\big(\|L_tu\|_Y+\delta^{\epsilon}+K^{-d/2}\big),
+\]
+with $C$ independent of the number of annuli. Suppose $\|u_n\|_X=1$ and $\|L_tu_n\|_Y\to0$ for $t=t_n\to0$. On $\Sigma$ a subsequence converges to an admissible Jacobi field $v$, and the rescaled functions $t^\eta u_n(t\,\cdot)$ on $H$ converge to an admissible Jacobi field $v_H$. Taking limits at fixed $K,\delta$ and then $K\to\infty$, $\delta\to0$, the transport estimate gives $z(v)=Q\,z(v_H)$, where $Q$ is a limit of $R(t_n)$. Thus $z(v)\in E\cap QD=\{0\}$ by transversality, and $v=0$, $v_H=0$ by injectivity. The remaining possibility is that $u_n$ concentrates at scales $r$ with $t\ll r\ll1$; rescaling there gives a bounded Jacobi field on the whole cylinder $\R\times L$ with zero oscillatory coefficients, which vanishes because the other components are combinations of $e^{\pm\gamma_jx}$. Hence $\|u\|_X\le C\|L_tu\|_Y$, and surjectivity follows since the index is zero.
+
+The nonlinear terms satisfy $\|N_t(u)-N_t(v)\|_Y\le Ct^{-d/2}(\|u\|_X+\|v\|_X)\|u-v\|_X$, so the contraction mapping principle gives a solution in the ball of radius $c't^{d/2}$. Smooth convergence, embeddedness and the attaching data follow from the scaled estimates.
+\end{proof}
+
+When the matching is tangent, a degree condition suffices. Let the fillings depend smoothly on a parameter $p$ in a neighborhood of $\overline U$, $U\subset\R^m$ bounded and open, $m=\dim_\R(\V/E)$, with uniform estimates as in Lemma~G of the proof of Theorem~\ref{thmA} and relative dilations included in the family, and let $a(p)$ be their end coefficients.
+
+\begin{theorem}[degree matching]\label{thm:degree}
+Assume the eigenvalue and injectivity hypotheses of Theorem~\ref{thm:transverse} for all parameters, and let $R(t_n)\to Q$ along a sequence $t_n\to0$. If $F(p)=\pi Qa(p)\in\V/E$ does not vanish on $\partial U$ and $\deg(F,U,0)\ne0$, then for all large $n$ there is a smoothing $M_{t_n}$ with the boundary of $\Sigma$ and with fillings $H(p_n)$ at the scale $t_n$, $p_n\in U$, converging to $\Sigma$ as in Theorem~\ref{thm:transverse}; every limit $p_*$ of a subsequence of $(p_n)$ is a zero of $F$, and along it the rescalings converge to $H(p_*)$. Uniqueness and nondegeneracy are not asserted.
+\end{theorem}
+
+The proof solves the equation with an added finite-dimensional source in $\V/E$ and a normalization pinning the Jacobi fields of the filling, which makes the linear problem uniformly invertible without any angle condition; the remaining coefficient is a continuous function of $p$ close to $t^{d/2}F$, and the degree gives a zero.
+
+The matching condition is also necessary, and the smoothings have explicit area and index.
+
+\begin{theorem}\label{thm:converse}
+\begin{enumerate}
+\item Assume the eigenvalue hypothesis and injectivity on $\Sigma$. Let $M_t$ be smooth embedded $w$-minimal hypersurfaces in the sector with $\partial M_t=\partial\Sigma$, converging to $\Sigma$ smoothly with multiplicity one up to the boundary away from the $p_i$, and with $s_i^{-1}(M_t-p_i)\to H_i$ smoothly with multiplicity one on compact sets, where $s_i=b_it$ and $b_i\in[c_1,c_2]\subset(0,\infty)$. Suppose that for every large $K$ and small $t$ the part of $M_t$ over the region of $\Sigma$ at distance at least $Kt$ from the $p_i$ is a single normal graph over $\Sigma$ with height $u_t$, the rest of $M_t$ consisting of compact pieces attached along the cuts, one near each $p_i$, and that
+\[
+ \lim_{K\to\infty}\limsup_{t\to0}\sup_{Kt\le r\le r_0}r^{-1}[u_t]_r=0,
+\]
+with $[u]_r$ as in Theorem~\ref{thmA}(2). Then $\dist\big((b_i^{d/2}R_i(s_i)a_i)_i,E\big)\to0$.
+\item The smoothings of Theorems~\ref{thm:transverse} and~\ref{thm:degree} satisfy, with $b_i=1$ and $a_i=a_i(p_n)$ in the case of Theorem~\ref{thm:degree},
+\[
+ |\Sigma|_w-|M_t|_w=\frac{t^d}{2d}\sum_iw(p_i)b_i^d\sum_j\beta_{ij}^2|a_{ij}|^2+o(t^d).
+\]
+\item Let $\mathcal S$ be the sector of a compact group preserving all data and the smoothings, and in the setting of Remark~\ref{rem:quotient} require in addition invariance under the group of the quotient. If no eigenvalue equals the critical value in $\mathcal S$, then the index of the smoothings of Theorems~\ref{thm:transverse} and~\ref{thm:degree} on normal variations in $\mathcal S$ vanishing on the boundary is
+\[
+ \ind_{\mathcal S}M_t=\frac{|\log t|}{\pi}\sum_{(i,j)}\beta_{ij}+O(1),
+\]
+where the sum runs over one representative of each orbit of singular points and the oscillatory eigenfunctions in its stabilizer sector.
+\end{enumerate}
+\end{theorem}
+
+The index formula reflects the count of the negative Dirichlet eigenvalues of $-\partial_x^2-\beta^2$ on an interval of length $|\log t|$, which is $|\log t|\beta/\pi+O(1)$.
+
+\begin{remark}
+Fillings of oscillatory cones exist in several classical cases. Mazet \cite{Ma} classified, up to similarity, the minimal hypersurfaces asymptotic with multiplicity one to the product cones over $\sqrt{p/(p+q)}\,\Sph^p\times\sqrt{q/(p+q)}\,\Sph^q$; for $p+q\le5$ these cones are oscillatory, and the invariant ones are fillings that cross the cone infinitely often \cite{AR}. For regular area-minimizing cones the leaves of the Hardt--Simon foliation \cite{HS} are smooth minimal hypersurfaces asymptotic to the cone, with a different decay at infinity; these cones are not oscillatory. Theorems~\ref{thm:transverse}--\ref{thm:converse} concern a fixed metric and a fixed boundary; the deformation theory of singular minimal hypersurfaces with strictly minimizing cones in \cite{W} perturbs the metric instead. The Lagrangian description of asymptotic data is analogous to the end data of constant mean curvature surfaces and singular Yamabe metrics \cite{KMP,MPU}.
+\end{remark}
+
+\section{Spherical joins}\label{sec:joins}
+
+This section proves Theorem~\ref{thmB}. Write points of $\Sph^{q+5}\subset\R^6_X\oplus\R^q_Z$ and let $K$, $G$, $\chi$, $\mu$, $\beta$, $H$, $a$ be as in Theorem~\ref{thmB}. The regular part of $J_q$ is parametrized by $(\sin s\,\omega,\cos s\,y)$, $0<s\le\pi/2$, with induced metric $ds^2+\sin^2s\,g_K+\cos^2s\,g_{\Sph^{q-1}}$ and unit normal $(\nu_K,0)$. Differentiating the normal gives the shape operator of $K$ divided by $\sin s$ in the $K$ directions and zero in the others; in particular $J_q$ is minimal and $|A_{J_q}|^2=|A_K|^2/\sin^2s$.
+
+The first step reduces the problem to an isolated singular point.
+
+\begin{lemma}\label{lem:quotient}
+Near $X=0$ the group $O(q)$ acts with principal orbits. In the coordinate $X\in\R^6$, $|X|<1$, of the orbit of $(X,\sqrt{1-|X|^2}\,y)$, the quotient metric and orbit volume are
+\[
+ g=|dX|^2+\frac{(X\cdot dX)^2}{1-|X|^2},\qquad w=|\Sph^{q-1}|\,(1-|X|^2)^{(q-1)/2},
+\]
+and the quotient of $J_q$ is $\overline{C(K)}\cap\{|X|<1\}$. On the annulus of radius $r$ rescaled to unit size, $g$ and $w/w(0)$ differ from the Euclidean metric and from $1$ by $O(r^2)$ with all derivatives.
+\end{lemma}
+
+The quotient of $J_q$ is thus exactly a cone near the singular point, with $d=5$, $\eta=3/2$, $d/2=5/2$. Near $Z=0$ the orbits collapse, and there the problem is treated upstairs, where $J_q$ is smooth (Remark~\ref{rem:quotient}). The next step computes the exterior Jacobi fields.
+
+\begin{proposition}\label{prop:exterior}
+Let $u$ be a Jacobi field on the regular part of $J_q$, smooth across $Z=0$, transforming by $\chi$ under $G$, invariant under $O(q)$, and of order $O(r^{-3/2})$ in $r=|X|$. If $\mu$ is the only eigenvalue of $B_K$ below $-9/4$ in this sector, counted with multiplicity, and $-9/4$, $-2$, $4$ are not eigenvalues, then $u$ is a real multiple of $u_q(s)\phi$ with
+\[
+ u_q=r^{\zeta}F\big(\tfrac{\zeta-1}2,\tfrac{\zeta+q+4}2;\tfrac q2;1-r^2\big),\qquad r=\sin s,\quad \zeta=-\tfrac32+i\beta,
+\]
+where $F$ is the hypergeometric function and $\phi$ is a unit eigenfunction for $\mu$. The oscillatory coefficient of $u_q$ is $b_q$, and $b_q\ne0$. In particular $E=\R b_q$.
+\end{proposition}
+
+\begin{proof}
+Project $u$ onto an eigenfunction $\phi'$ of $B_K$ with eigenvalue $\mu'$ in the sector. With $n=q+4$, the Jacobi equation $\Delta_{J_q}u+(|A_{J_q}|^2+n)u=0$ becomes
+\[
+ u''+\big(4\cot s-(q-1)\tan s\big)u'+\Big(n-\frac{\mu'}{\sin^2s}\Big)u=0.
+\]
+With $x=\cos^2s$ and $u=(1-x)^{\zeta/2}v$, where $\zeta(\zeta+3)=\mu'$, this is the hypergeometric equation with parameters $\kappa_1=(\zeta-1)/2$, $\kappa_2=(\zeta+n)/2$, $\kappa_3=q/2$. The set $Z=0$ is $s=\pi/2$, that is $x=0$, and smoothness there selects the solution $F(\kappa_1,\kappa_2;\kappa_3;x)$, since every other solution is unbounded at $x=0$. The singular set $X=0$ is $x=1$, and $1-x=r^2$ with $r=\sin s$. For $\mu'=\mu<-9/4$ one has $\kappa_3-\kappa_1-\kappa_2=-i\beta$, and Gauss' connection formula gives
+\[
+ F(\kappa_1,\kappa_2;\kappa_3;x)=\frac{\Gamma(\kappa_3)\Gamma(-i\beta)}{\Gamma(\kappa_3-\kappa_1)\Gamma(\kappa_3-\kappa_2)}+(1-x)^{-i\beta}\frac{\Gamma(\kappa_3)\Gamma(i\beta)}{\Gamma(\kappa_1)\Gamma(\kappa_2)}+O(1-x).
+\]
+The two coefficients are complex conjugate, so $u=r^{-3/2}\Re(b_qr^{i\beta})+O(r^{1/2})$ with $b_q=2\Gamma(\kappa_3)\Gamma(-i\beta)/(\Gamma(\kappa_3-\kappa_1)\Gamma(\kappa_3-\kappa_2))$, which is the formula in Theorem~\ref{thmB}; $b_q\ne0$ since $1/\Gamma$ vanishes only at non-positive integers. For $\mu'>-9/4$ take $\zeta=-3/2+\sqrt{9/4+\mu'}$. Write $\kappa=\kappa_1+\kappa_2-\kappa_3=\zeta+3/2>0$. Euler's transformation $F(\kappa_1,\kappa_2;\kappa_3;x)=(1-x)^{-\kappa}F(\kappa_3-\kappa_1,\kappa_3-\kappa_2;\kappa_3;x)$ and Gauss' formula at $x=1$ for the last factor show that $u=r^{-3-\zeta}\big(\Gamma(\kappa_3)\Gamma(\kappa)/(\Gamma(\kappa_1)\Gamma(\kappa_2))+o(1)\big)$. Since $-3-\zeta<-3/2$, the solution is $O(r^{-3/2})$ only if $1/\Gamma(\kappa_1)=0$, as $\kappa_2>0$; that is $\zeta=1-2j$ with $j\ge0$. Since $\zeta>-3/2$, this means $\zeta\in\{1,-1\}$, that is $\mu'\in\{4,-2\}$, which are excluded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+Work in the sector of functions transforming by $\chi$ under $G$ and invariant under $O(q)$. By Lemma~\ref{lem:quotient} and Remark~\ref{rem:quotient}, $J_q$ is an exterior as in Section~\ref{sec:matching} with one singular point and one oscillatory channel. By Proposition~\ref{prop:exterior}, $E=\R b_q$ and the coefficient map on $J_q$ is injective. By hypothesis and Lemma~\ref{lem:dilation}, $D=\R(5/2-i\beta)a$ with injective coefficient map. Corollary~\ref{cor:onechannel} gives smooth embedded minimal hypersurfaces $M_j$ at the scales $t_j$, invariant under $G\times O(q)$, converging to $J_q$ smoothly with multiplicity one away from the singular set and with rescaled transverse profiles converging to $H$.
+
+Let $\overline H$ be a large compact truncation of $H$, with boundary identified with $K$ by the end. The hypersurface $M_j$ is the union of $\overline H\times\Sph^{q-1}$, near the singular set, and of a normal graph over $\{(\sin s\,\omega,\cos s\,y): s\ge s_0\}\cong K\times D^q$, glued along $K\times\Sph^{q-1}$. This union is the boundary of $\overline H\times D^q$ with its corner rounded. If $F:\overline H\to D^5$ is a diffeomorphism, use $F$ on the first piece and $F|_K$ on the $K$ factor of the second; this identifies $M_j$ with $\partial(D^5\times D^q)=S^{q+4}$.
+
+For $t_j\le\delta$ the area of $M_j$ in $\{|X|\le\delta\}$ is $O(\delta^5)$, uniformly in $j$, so
+\[
+ |M_j|\to|J_q|=|K|\,|\Sph^{q-1}|\int_0^{\pi/2}\sin^4s\cos^{q-1}s\,ds.
+\]
+ For the index, take $\psi\in C^\infty_c(0,\ell)$ with $\int\psi'^2<\beta^2\int\psi^2$, and on $J_q$ the variations $r^{-3/2}\psi(\log(r/\rho))\phi$. As $\rho\to0$ their second variation tends to a positive multiple of $\int(\psi'^2-\beta^2\psi^2)<0$. Finitely many such variations with disjoint supports transfer to $M_j$ for large $j$, so the index tends to infinity.
+
+Since the curvature of $H$ tends to zero at infinity, $C(K)$ is not a plane, and $t_j|A_{M_j}|\le C/B$ outside the radius $Bt_j$ (Proposition~T of the proof of Theorem~\ref{thmB}, Steps~3 and~5), one has $t_j\max|A_{M_j}|\to\max|A_H|>0$. Hence the ratio of consecutive curvature maxima tends to $e^{\pi/\beta}>1$, and all late members are pairwise non-congruent.
+\end{proof}
+
+\begin{remark}
+Without $O(q)$-invariance, Jacobi fields of axial degree $\ell$ lead to the same equation with the additional term $-\ell(\ell+q-2)/\cos^2s$, and the oscillatory coefficient of the regular solution is
+\[
+ \frac{2\,\Gamma(\ell+q/2)\,\Gamma(-i\beta)}{\Gamma\big(\tfrac{\ell-5/2-i\beta}2\big)\,\Gamma\big(\tfrac{\ell+q+5/2-i\beta}2\big)}.
+\]
+Its phase is $\arg\Gamma(-i\beta)+\beta\log(\ell/2)+o(1)$ as $\ell\to\infty$, so the exterior lines approach every direction; Proposition~U of the proof of Theorem~\ref{thmB} shows that the linearized operators on all axial degrees have no inverse bounded uniformly in the scaled H\"older norms. The nonlinear equation preserves $O(q)$-invariance, so it suffices to solve in the invariant sector, where only $\ell=0$ occurs. The same argument applies to any transverse dimension $d\ge3$, with $-2,4$ replaced by the values $\mu'$ for which $-\eta+\sqrt{\eta^2+\mu'}=1-2j$ with $j\ge0$.
+\end{remark}
+
+\section{The signed link}\label{sec:link}
+
+This section constructs the link $K$. Points of $\Sph^5\subset V\oplus\R$ are written as
+\[
+ \big(\operatorname{sech}y\;QD(\theta)Q^T,\ \tanh y\big),\qquad D(\theta)=\sqrt{\tfrac23}\,\operatorname{diag}\big(\sin(\tfrac\pi3+\theta),\,-\sin\theta,\,-\sin(\tfrac\pi3-\theta)\big),
+\]
+with $Q\in SO(3)$, $|\theta|\le\pi/6$, $y\in\R$. These coordinates cover $\Sph^5$ except the two points $(0,\pm1)$, which are fixed by $SO(3)$; no smooth $SO(3)$-invariant hypersurface passes through them. Here $y$ is the conformal latitude, and $D(\theta)$ runs over the diagonal unit matrices with decreasing entries. The orbit space of $\Sph^5\setminus\{(0,\pm1)\}$ under $SO(3)$ is the strip $\{|\theta|\le\pi/6\}$, its walls $\theta=\pm\pi/6$ correspond to matrices with a double eigenvalue, and the antipodal map acts by $(\theta,y)\mapsto(-\theta,-y)$. The quotient metric is $\operatorname{sech}^2y\,(d\theta^2+dy^2)$ and the orbit volume is a constant multiple of $\operatorname{sech}^3y\cos3\theta$. Consequently a curve $\gamma$ in the strip generates an $SO(3)$-invariant hypersurface whose area is a constant multiple of
+\[
+ \int_\gamma\rho\,|d\gamma|,\qquad \rho=\operatorname{sech}^4y\,\cos3\theta,
+\]
+with $|d\gamma|$ the flat length element. A signed minimal hypersphere corresponds to a curve from the wall $\theta=\pi/6$ to the point $(0,0)$, critical for this weighted length and meeting the wall orthogonally, together with its image under $(\theta,y)\mapsto(-\theta,-y)$.
+
+Let $\gamma$ be parametrized by flat arclength $\ell$, with unit tangent $(\theta',y')=(\cos\vartheta,\sin\vartheta)$ and normal $n=(-\sin\vartheta,\cos\vartheta)$. The Euler--Lagrange equation is $\kappa=\partial_n\log\rho$ for the curvature $\kappa$. The second variation of the weighted length in the direction $fn$ is
+\[
+ \int\rho\big(f'^2+((\nabla^2\log\rho)(n,n)-\kappa^2)f^2\big)\,d\ell,
+\]
+as follows by expanding $\rho(\gamma+\epsilon fn)$ and $|(\gamma+\epsilon fn)'|=1-\epsilon\kappa f+\tfrac12\epsilon^2f'^2+O(\epsilon^3)$. The displacement $fn$ has normal speed $\operatorname{sech}y\cdot f$ in $\Sph^5$, and the volume element of $K$ is $\rho\,d\ell$ up to a constant, while the second variation of $K$ in $\Sph^5$ is the form of $B_K-4$. Thus, on signed functions $u=\operatorname{sech}y\cdot f$,
+\begin{equation}\label{eq:linkform}
+ \int_K\big(|\nabla u|^2-|A_K|^2u^2-\lambda u^2\big)=c\int\rho\big(f'^2-W_\lambda f^2\big)\,d\ell,\qquad
+ W_\lambda=\kappa^2+\frac{9\sin^2\vartheta}{\cos^23\theta}+(4\cos^2\vartheta+\lambda-4)\operatorname{sech}^2y,
+\end{equation}
+for a constant $c>0$, since $-(\nabla^2\log\rho)(n,n)=9\sin^2\vartheta/\cos^23\theta+4\cos^2\vartheta\operatorname{sech}^2y$.
+
+The eigenvalues of $B_K$ on signed functions are counted by the zeros of one solution. A signed function is odd under the half-turn, so on the half-arc from the wall to $(0,0)$ the eigenvalue problem for \eqref{eq:linkform} has the regular condition at the wall and the Dirichlet condition at $(0,0)$. Let $f_\lambda$ be the solution of the Euler--Lagrange equation of \eqref{eq:linkform} that is regular at the wall, with $f_\lambda=1$ there. By Sturm comparison, the number of eigenvalues below $\lambda$ equals the number of zeros of $f_\lambda$ in the open half-arc, and $\lambda$ is an eigenvalue if and only if $f_\lambda(0,0)=0$.
+
+The following lemma is verified by computer in interval arithmetic.
+
+\begin{lemma}\label{lem:linkcomp}
+Let $M=2^{80}$ and $I=\big[\lfloor 8613017M/10^7\rfloor/M,\ \lceil 86130195M/10^8\rceil/M\big]$. For every $y_0$ with $\tanh y_0\in I$, the weighted geodesic starting orthogonally at $(\pi/6,y_0)$ into the strip stays in the open strip with $dy/d\ell<0$ until it reaches $y=0$ transversally, at a point $(\theta_*(y_0),0)$. One has $\theta_*<0$ at the left endpoint of $I$ and $\theta_*>0$ at the right endpoint. For $\lambda\in\{-9/4,4\}$, the solution $f_\lambda$ along this geodesic has exactly one simple zero before the point $(\theta_*,0)$ and is negative there.
+\end{lemma}
+
+The proof of the lemma integrates the equations from the wall by a power series in the distance to the wall, with an explicit bound for the remainder, and then by validated Taylor steps of size $2^{-9}$; all operations are exact operations on dyadic rationals with outward rounding.
+
+\begin{theorem}\label{thm:link}
+For every $y_0$ with $\tanh y_0\in I$ and $\theta_*(y_0)=0$, and there is at least one, the geodesic of Lemma~\ref{lem:linkcomp} and its image under $(\theta,y)\mapsto(-\theta,-y)$ generate a signed minimal hypersphere $K\subset\Sph^5$, not an equator. On signed functions the eigenvalues of $B_K$ satisfy $\mu_1<-9/4$ and $\mu_2>4$.
+\end{theorem}
+
+\begin{proof}
+Existence of $y_0$ follows from the intermediate value theorem. The equation is invariant under $(\theta,y)\mapsto(-\theta,-y)$ composed with reversal of the parameter, so the reflected curve continues the geodesic smoothly through $(0,0)$. At the wall, the height $y$ is an even analytic function of the distance to the wall, and in a frame adapted to the simple eigenvalue, the trace-free part of the remaining $2\times2$ block gives smooth coordinates in which the distance to the wall is a radial coordinate; hence the hypersurface is smooth there. Each half of the curve is embedded since $y$ is strictly monotone on it, and the two halves have opposite signs of $y$; the generated hypersurface is the standard $S^4$ because the orbit labels of the curve can be identified with those of the equator $\{y=0\}$. It is not an equator, since the only $SO(3)$-invariant equator is $\{y=0\}$. By Lemma~\ref{lem:linkcomp} and the Sturm count, exactly one eigenvalue lies below $-9/4$ and exactly one below $4$, and neither $-9/4$ nor $4$ is an eigenvalue.
+\end{proof}
+
+\section{A Euclidean filling with the topology of a disk}\label{sec:disk}
+
+This section constructs the filling $H$ of Theorem~\ref{thmC}. Points of $\R^6$ off the line $\{0\}\times\R$ are written as $e^s$ times the points of $\Sph^5$ of Section~\ref{sec:link}, so the orbit space is the slab $\{(s,\theta,y):|\theta|\le\pi/6\}$ with metric $e^{2s}(ds^2+\operatorname{sech}^2y\,(d\theta^2+dy^2))$ and orbit volume proportional to $e^{3s}\operatorname{sech}^3y\cos3\theta$. An $SO(3)$-invariant hypersurface is minimal if and only if its profile surface is critical for the area with density
+\begin{equation}\label{eq:density}
+ e^{5s}\operatorname{sech}^3y\,\cos3\theta\qquad\text{in the metric}\qquad ds^2+\operatorname{sech}^2y\,(d\theta^2+dy^2).
+\end{equation}
+The horizontal space $V$ has profile $\{y=0\}$, and the cone over the hypersurface generated by a curve $\gamma$ of Section~\ref{sec:link} has profile $\R\times\gamma$.
+
+\begin{theorem}\label{thm:disk}
+There is a signed filling $H$ of $C(K)$, for a link $K$ as in Theorem~\ref{thm:link}, such that $H$ is diffeomorphic to $\R^5$, contains the origin, where it is tangent to $V$, has end coefficient $a\ne0$, and has no nonzero signed Jacobi field of order $O(r^{-3/2})$ with zero oscillatory coefficient. Its large compact truncations are diffeomorphic to $D^5$.
+\end{theorem}
+
+The filling is a small perturbation of an explicit hypersurface $H_0$, called the \emph{center}. Its profile is parametrized by $(s,v)\in\R\times[-1,1]$ as
+\begin{equation}\label{eq:center}
+ \theta=\frac{\pi}{6}v+\sum_{k\ \mathrm{even}}c_k(s)\sin\frac{k\pi v}2,\qquad y=\sum_{k\ \mathrm{odd}}c_k(s)\sin\frac{k\pi v}2,\qquad 1\le k\le159.
+\end{equation}
+The functions $c_k$ are built from $23$ polynomial templates of degree at most $64$ in $s$, one on each of $23$ intervals between $-48$ and $38$, written in the Chebyshev basis with coefficients that are integer multiples of $10^{-51}$; neighbouring templates are joined by smooth blending functions on short intervals around the $22$ common endpoints, and the first and last templates are blended to the plane on $[-46,-44]$ and to the constant coefficients of the cone on $[35,37]$. The coefficients and the blends are specified in Certificate~G of the proof of Theorem~\ref{thmC}. They vanish for $s\le-46$, where $H_0$ is the horizontal space $V$, and are constant for $s\ge37$, where $H_0$ is the cone over the hypersurface $K_0$ generated by the curve \eqref{eq:center} with constant coefficients. The sine series make $\theta-\pi/6$ odd and $y$ even in $v-1$, so the profile meets the walls orthogonally and $H_0$ is smooth across the orbits with a double eigenvalue. The substitution $v\mapsto-v$ realizes $\sigma$, so $H_0$ is signed. Figure~\ref{fig:orbit} shows several slices $s=\mathrm{const}$ of the profile.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=0.46\textwidth,xmin=-0.56,xmax=0.56,ymin=-1.45,ymax=1.45,
+ xtick={-0.5236,0,0.5236},xticklabels={$-\pi/6$,$0$,$\pi/6$},ytick={-1,0,1},
+ xlabel={$\theta$},ylabel={$y$},axis lines=box,tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\draw[dashed] (axis cs:-0.5236,-1.45) -- (axis cs:-0.5236,1.45);
+\draw[dashed] (axis cs:0.5236,-1.45) -- (axis cs:0.5236,1.45);
+\addplot[black, densely dotted,no marks,smooth] coordinates {(-0.5236,-0.0050) (-0.5149,-0.0050) (-0.5061,-0.0050) (-0.4974,-0.0050) (-0.4887,-0.0050) (-0.4800,-0.0050) (-0.4712,-0.0050) (-0.4625,-0.0050) (-0.4538,-0.0049) (-0.4451,-0.0049) (-0.4363,-0.0049) (-0.4276,-0.0048) (-0.4189,-0.0048) (-0.4101,-0.0047) (-0.4014,-0.0047) (-0.3927,-0.0047) (-0.3840,-0.0046) (-0.3752,-0.0045) (-0.3665,-0.0045) (-0.3578,-0.0044) (-0.3491,-0.0044) (-0.3403,-0.0043) (-0.3316,-0.0042) (-0.3229,-0.0042) (-0.3142,-0.0041) (-0.3054,-0.0040) (-0.2967,-0.0039) (-0.2880,-0.0038) (-0.2792,-0.0037) (-0.2705,-0.0037) (-0.2618,-0.0036) (-0.2531,-0.0035) (-0.2443,-0.0034) (-0.2356,-0.0033) (-0.2269,-0.0032) (-0.2182,-0.0031) (-0.2094,-0.0030) (-0.2007,-0.0029) (-0.1920,-0.0027) (-0.1833,-0.0026) (-0.1745,-0.0025) (-0.1658,-0.0024) (-0.1571,-0.0023) (-0.1483,-0.0022) (-0.1396,-0.0020) (-0.1309,-0.0019) (-0.1222,-0.0018) (-0.1134,-0.0017) (-0.1047,-0.0016) (-0.0960,-0.0014) (-0.0873,-0.0013) (-0.0785,-0.0012) (-0.0698,-0.0010) (-0.0611,-0.0009) (-0.0524,-0.0008) (-0.0436,-0.0007) (-0.0349,-0.0005) (-0.0262,-0.0004) (-0.0175,-0.0003) (-0.0087,-0.0001) (0.0000,0.0000) (0.0087,0.0001) (0.0175,0.0003) (0.0262,0.0004) (0.0349,0.0005) (0.0436,0.0007) (0.0524,0.0008) (0.0611,0.0009) (0.0698,0.0010) (0.0785,0.0012) (0.0873,0.0013) (0.0960,0.0014) (0.1047,0.0016) (0.1134,0.0017) (0.1222,0.0018) (0.1309,0.0019) (0.1396,0.0020) (0.1483,0.0022) (0.1571,0.0023) (0.1658,0.0024) (0.1745,0.0025) (0.1833,0.0026) (0.1920,0.0027) (0.2007,0.0029) (0.2094,0.0030) (0.2182,0.0031) (0.2269,0.0032) (0.2356,0.0033) (0.2443,0.0034) (0.2531,0.0035) (0.2618,0.0036) (0.2705,0.0037) (0.2792,0.0037) (0.2880,0.0038) (0.2967,0.0039) (0.3054,0.0040) (0.3142,0.0041) (0.3229,0.0042) (0.3316,0.0042) (0.3403,0.0043) (0.3491,0.0044) (0.3578,0.0044) (0.3665,0.0045) (0.3752,0.0045) (0.3840,0.0046) (0.3927,0.0047) (0.4014,0.0047) (0.4101,0.0047) (0.4189,0.0048) (0.4276,0.0048) (0.4363,0.0049) (0.4451,0.0049) (0.4538,0.0049) (0.4625,0.0050) (0.4712,0.0050) (0.4800,0.0050) (0.4887,0.0050) (0.4974,0.0050) (0.5061,0.0050) (0.5149,0.0050) (0.5236,0.0050)};
+\addplot[black, dashed,no marks,smooth] coordinates {(-0.5236,-0.2713) (-0.5135,-0.2712) (-0.5035,-0.2709) (-0.4934,-0.2704) (-0.4833,-0.2696) (-0.4733,-0.2687) (-0.4633,-0.2675) (-0.4533,-0.2662) (-0.4434,-0.2646) (-0.4334,-0.2629) (-0.4236,-0.2609) (-0.4137,-0.2588) (-0.4039,-0.2565) (-0.3942,-0.2539) (-0.3845,-0.2512) (-0.3748,-0.2484) (-0.3652,-0.2453) (-0.3557,-0.2420) (-0.3462,-0.2386) (-0.3368,-0.2351) (-0.3274,-0.2313) (-0.3181,-0.2274) (-0.3089,-0.2234) (-0.2997,-0.2192) (-0.2906,-0.2149) (-0.2816,-0.2104) (-0.2727,-0.2058) (-0.2638,-0.2011) (-0.2549,-0.1962) (-0.2462,-0.1912) (-0.2375,-0.1861) (-0.2289,-0.1809) (-0.2203,-0.1756) (-0.2118,-0.1702) (-0.2034,-0.1647) (-0.1950,-0.1591) (-0.1867,-0.1534) (-0.1784,-0.1476) (-0.1702,-0.1418) (-0.1621,-0.1358) (-0.1540,-0.1298) (-0.1460,-0.1237) (-0.1380,-0.1176) (-0.1301,-0.1114) (-0.1222,-0.1051) (-0.1143,-0.0988) (-0.1065,-0.0924) (-0.0987,-0.0860) (-0.0910,-0.0796) (-0.0833,-0.0731) (-0.0756,-0.0665) (-0.0680,-0.0600) (-0.0604,-0.0534) (-0.0528,-0.0468) (-0.0452,-0.0401) (-0.0376,-0.0335) (-0.0301,-0.0268) (-0.0226,-0.0201) (-0.0150,-0.0134) (-0.0075,-0.0067) (0.0000,0.0000) (0.0075,0.0067) (0.0150,0.0134) (0.0226,0.0201) (0.0301,0.0268) (0.0376,0.0335) (0.0452,0.0401) (0.0528,0.0468) (0.0604,0.0534) (0.0680,0.0600) (0.0756,0.0665) (0.0833,0.0731) (0.0910,0.0796) (0.0987,0.0860) (0.1065,0.0924) (0.1143,0.0988) (0.1222,0.1051) (0.1301,0.1114) (0.1380,0.1176) (0.1460,0.1237) (0.1540,0.1298) (0.1621,0.1358) (0.1702,0.1418) (0.1784,0.1476) (0.1867,0.1534) (0.1950,0.1591) (0.2034,0.1647) (0.2118,0.1702) (0.2203,0.1756) (0.2289,0.1809) (0.2375,0.1861) (0.2462,0.1912) (0.2549,0.1962) (0.2638,0.2011) (0.2727,0.2058) (0.2816,0.2104) (0.2906,0.2149) (0.2997,0.2192) (0.3089,0.2234) (0.3181,0.2274) (0.3274,0.2313) (0.3368,0.2351) (0.3462,0.2386) (0.3557,0.2420) (0.3652,0.2453) (0.3748,0.2484) (0.3845,0.2512) (0.3942,0.2539) (0.4039,0.2565) (0.4137,0.2588) (0.4236,0.2609) (0.4334,0.2629) (0.4434,0.2646) (0.4533,0.2662) (0.4633,0.2675) (0.4733,0.2687) (0.4833,0.2696) (0.4934,0.2704) (0.5035,0.2709) (0.5135,0.2712) (0.5236,0.2713)};
+\addplot[black, dash dot,no marks,smooth] coordinates {(-0.5236,-1.0802) (-0.5006,-1.0797) (-0.4776,-1.0781) (-0.4548,-1.0754) (-0.4320,-1.0717) (-0.4095,-1.0670) (-0.3872,-1.0612) (-0.3652,-1.0544) (-0.3436,-1.0466) (-0.3223,-1.0379) (-0.3014,-1.0282) (-0.2810,-1.0175) (-0.2610,-1.0060) (-0.2416,-0.9936) (-0.2228,-0.9804) (-0.2046,-0.9664) (-0.1869,-0.9516) (-0.1699,-0.9360) (-0.1536,-0.9198) (-0.1379,-0.9029) (-0.1230,-0.8854) (-0.1088,-0.8673) (-0.0952,-0.8487) (-0.0825,-0.8296) (-0.0704,-0.8099) (-0.0591,-0.7899) (-0.0485,-0.7694) (-0.0387,-0.7486) (-0.0296,-0.7275) (-0.0211,-0.7061) (-0.0134,-0.6844) (-0.0064,-0.6625) (-0.0001,-0.6403) (0.0056,-0.6180) (0.0107,-0.5956) (0.0152,-0.5730) (0.0190,-0.5503) (0.0223,-0.5275) (0.0251,-0.5046) (0.0273,-0.4817) (0.0291,-0.4588) (0.0304,-0.4358) (0.0312,-0.4128) (0.0317,-0.3898) (0.0317,-0.3667) (0.0314,-0.3437) (0.0308,-0.3207) (0.0298,-0.2977) (0.0286,-0.2747) (0.0271,-0.2518) (0.0254,-0.2288) (0.0234,-0.2059) (0.0213,-0.1829) (0.0190,-0.1600) (0.0166,-0.1371) (0.0140,-0.1143) (0.0113,-0.0914) (0.0086,-0.0685) (0.0057,-0.0457) (0.0029,-0.0228) (0.0000,0.0000) (-0.0029,0.0228) (-0.0057,0.0457) (-0.0086,0.0685) (-0.0113,0.0914) (-0.0140,0.1143) (-0.0166,0.1371) (-0.0190,0.1600) (-0.0213,0.1829) (-0.0234,0.2059) (-0.0254,0.2288) (-0.0271,0.2518) (-0.0286,0.2747) (-0.0298,0.2977) (-0.0308,0.3207) (-0.0314,0.3437) (-0.0317,0.3667) (-0.0317,0.3898) (-0.0312,0.4128) (-0.0304,0.4358) (-0.0291,0.4588) (-0.0273,0.4817) (-0.0251,0.5046) (-0.0223,0.5275) (-0.0190,0.5503) (-0.0152,0.5730) (-0.0107,0.5956) (-0.0056,0.6180) (0.0001,0.6403) (0.0064,0.6625) (0.0134,0.6844) (0.0211,0.7061) (0.0296,0.7275) (0.0387,0.7486) (0.0485,0.7694) (0.0591,0.7899) (0.0704,0.8099) (0.0825,0.8296) (0.0952,0.8487) (0.1088,0.8673) (0.1230,0.8854) (0.1379,0.9029) (0.1536,0.9198) (0.1699,0.9360) (0.1869,0.9516) (0.2046,0.9664) (0.2228,0.9804) (0.2416,0.9936) (0.2610,1.0060) (0.2810,1.0175) (0.3014,1.0282) (0.3223,1.0379) (0.3436,1.0466) (0.3652,1.0544) (0.3872,1.0612) (0.4095,1.0670) (0.4320,1.0717) (0.4548,1.0754) (0.4776,1.0781) (0.5006,1.0797) (0.5236,1.0802)};
+\addplot[gray, thick,no marks,smooth] coordinates {(-0.5236,-1.3185) (-0.4957,-1.3179) (-0.4678,-1.3159) (-0.4401,-1.3126) (-0.4126,-1.3079) (-0.3853,-1.3020) (-0.3583,-1.2948) (-0.3317,-1.2864) (-0.3055,-1.2767) (-0.2798,-1.2657) (-0.2547,-1.2536) (-0.2301,-1.2404) (-0.2062,-1.2260) (-0.1829,-1.2106) (-0.1604,-1.1941) (-0.1386,-1.1766) (-0.1177,-1.1581) (-0.0976,-1.1387) (-0.0784,-1.1185) (-0.0600,-1.0974) (-0.0427,-1.0756) (-0.0262,-1.0530) (-0.0108,-1.0297) (0.0037,-1.0059) (0.0171,-0.9814) (0.0295,-0.9564) (0.0410,-0.9309) (0.0514,-0.9050) (0.0608,-0.8787) (0.0691,-0.8521) (0.0765,-0.8251) (0.0830,-0.7980) (0.0884,-0.7706) (0.0930,-0.7430) (0.0966,-0.7154) (0.0994,-0.6876) (0.1014,-0.6597) (0.1026,-0.6318) (0.1030,-0.6039) (0.1027,-0.5760) (0.1018,-0.5481) (0.1002,-0.5202) (0.0980,-0.4924) (0.0953,-0.4646) (0.0921,-0.4369) (0.0884,-0.4092) (0.0843,-0.3816) (0.0798,-0.3540) (0.0749,-0.3265) (0.0698,-0.2991) (0.0643,-0.2717) (0.0586,-0.2444) (0.0526,-0.2171) (0.0465,-0.1898) (0.0401,-0.1627) (0.0337,-0.1355) (0.0271,-0.1084) (0.0204,-0.0812) (0.0136,-0.0542) (0.0068,-0.0271) (0.0000,0.0000) (-0.0068,0.0271) (-0.0136,0.0542) (-0.0204,0.0812) (-0.0271,0.1084) (-0.0337,0.1355) (-0.0401,0.1627) (-0.0465,0.1898) (-0.0526,0.2171) (-0.0586,0.2444) (-0.0643,0.2717) (-0.0698,0.2991) (-0.0749,0.3265) (-0.0798,0.3540) (-0.0843,0.3816) (-0.0884,0.4092) (-0.0921,0.4369) (-0.0953,0.4646) (-0.0980,0.4924) (-0.1002,0.5202) (-0.1018,0.5481) (-0.1027,0.5760) (-0.1030,0.6039) (-0.1026,0.6318) (-0.1014,0.6597) (-0.0994,0.6876) (-0.0966,0.7154) (-0.0930,0.7430) (-0.0884,0.7706) (-0.0830,0.7980) (-0.0765,0.8251) (-0.0691,0.8521) (-0.0608,0.8787) (-0.0514,0.9050) (-0.0410,0.9309) (-0.0295,0.9564) (-0.0171,0.9814) (-0.0037,1.0059) (0.0108,1.0297) (0.0262,1.0530) (0.0427,1.0756) (0.0600,1.0974) (0.0784,1.1185) (0.0976,1.1387) (0.1177,1.1581) (0.1386,1.1766) (0.1604,1.1941) (0.1829,1.2106) (0.2062,1.2260) (0.2301,1.2404) (0.2547,1.2536) (0.2798,1.2657) (0.3055,1.2767) (0.3317,1.2864) (0.3583,1.2948) (0.3853,1.3020) (0.4126,1.3079) (0.4401,1.3126) (0.4678,1.3159) (0.4957,1.3179) (0.5236,1.3185)};
+\addplot[gray!60!black,no marks,smooth] coordinates {(-0.5236,-1.2977) (-0.4961,-1.2971) (-0.4687,-1.2951) (-0.4414,-1.2919) (-0.4143,-1.2873) (-0.3874,-1.2815) (-0.3608,-1.2745) (-0.3346,-1.2662) (-0.3088,-1.2566) (-0.2835,-1.2459) (-0.2587,-1.2340) (-0.2345,-1.2210) (-0.2108,-1.2069) (-0.1879,-1.1918) (-0.1657,-1.1756) (-0.1442,-1.1584) (-0.1235,-1.1403) (-0.1037,-1.1212) (-0.0847,-1.1014) (-0.0666,-1.0807) (-0.0494,-1.0592) (-0.0331,-1.0370) (-0.0178,-1.0142) (-0.0035,-0.9907) (0.0099,-0.9667) (0.0223,-0.9421) (0.0336,-0.9171) (0.0440,-0.8917) (0.0534,-0.8658) (0.0618,-0.8396) (0.0693,-0.8132) (0.0758,-0.7865) (0.0814,-0.7595) (0.0861,-0.7324) (0.0899,-0.7052) (0.0928,-0.6779) (0.0950,-0.6504) (0.0964,-0.6230) (0.0970,-0.5955) (0.0970,-0.5680) (0.0963,-0.5405) (0.0949,-0.5130) (0.0930,-0.4856) (0.0906,-0.4582) (0.0876,-0.4309) (0.0842,-0.4036) (0.0804,-0.3764) (0.0762,-0.3492) (0.0716,-0.3221) (0.0667,-0.2950) (0.0615,-0.2680) (0.0561,-0.2410) (0.0504,-0.2141) (0.0445,-0.1873) (0.0385,-0.1604) (0.0323,-0.1337) (0.0260,-0.1069) (0.0196,-0.0801) (0.0131,-0.0534) (0.0065,-0.0267) (0.0000,0.0000) (-0.0065,0.0267) (-0.0131,0.0534) (-0.0196,0.0801) (-0.0260,0.1069) (-0.0323,0.1337) (-0.0385,0.1604) (-0.0445,0.1873) (-0.0504,0.2141) (-0.0561,0.2410) (-0.0615,0.2680) (-0.0667,0.2950) (-0.0716,0.3221) (-0.0762,0.3492) (-0.0804,0.3764) (-0.0842,0.4036) (-0.0876,0.4309) (-0.0906,0.4582) (-0.0930,0.4856) (-0.0949,0.5130) (-0.0963,0.5405) (-0.0970,0.5680) (-0.0970,0.5955) (-0.0964,0.6230) (-0.0950,0.6504) (-0.0928,0.6779) (-0.0899,0.7052) (-0.0861,0.7324) (-0.0814,0.7595) (-0.0758,0.7865) (-0.0693,0.8132) (-0.0618,0.8396) (-0.0534,0.8658) (-0.0440,0.8917) (-0.0336,0.9171) (-0.0223,0.9421) (-0.0099,0.9667) (0.0035,0.9907) (0.0178,1.0142) (0.0331,1.0370) (0.0494,1.0592) (0.0666,1.0807) (0.0847,1.1014) (0.1037,1.1212) (0.1235,1.1403) (0.1442,1.1584) (0.1657,1.1756) (0.1879,1.1918) (0.2108,1.2069) (0.2345,1.2210) (0.2587,1.2340) (0.2835,1.2459) (0.3088,1.2566) (0.3346,1.2662) (0.3608,1.2745) (0.3874,1.2815) (0.4143,1.2873) (0.4414,1.2919) (0.4687,1.2951) (0.4961,1.2971) (0.5236,1.2977)};
+\addplot[black, very thick,no marks,smooth] coordinates {(-0.5236,-1.2984) (-0.4961,-1.2977) (-0.4687,-1.2958) (-0.4413,-1.2925) (-0.4142,-1.2880) (-0.3873,-1.2822) (-0.3607,-1.2751) (-0.3345,-1.2668) (-0.3087,-1.2573) (-0.2834,-1.2465) (-0.2586,-1.2347) (-0.2343,-1.2216) (-0.2107,-1.2075) (-0.1878,-1.1923) (-0.1655,-1.1761) (-0.1440,-1.1590) (-0.1234,-1.1408) (-0.1035,-1.1218) (-0.0845,-1.1019) (-0.0664,-1.0812) (-0.0492,-1.0597) (-0.0329,-1.0375) (-0.0176,-1.0147) (-0.0033,-0.9912) (0.0101,-0.9672) (0.0225,-0.9426) (0.0339,-0.9175) (0.0443,-0.8921) (0.0537,-0.8662) (0.0621,-0.8400) (0.0695,-0.8135) (0.0760,-0.7868) (0.0816,-0.7599) (0.0863,-0.7328) (0.0901,-0.7055) (0.0931,-0.6782) (0.0952,-0.6507) (0.0966,-0.6233) (0.0972,-0.5958) (0.0972,-0.5682) (0.0964,-0.5407) (0.0951,-0.5133) (0.0932,-0.4858) (0.0907,-0.4584) (0.0878,-0.4311) (0.0844,-0.4038) (0.0805,-0.3765) (0.0763,-0.3493) (0.0717,-0.3222) (0.0668,-0.2951) (0.0616,-0.2681) (0.0561,-0.2411) (0.0505,-0.2142) (0.0446,-0.1874) (0.0385,-0.1605) (0.0323,-0.1337) (0.0260,-0.1069) (0.0196,-0.0802) (0.0131,-0.0534) (0.0066,-0.0267) (0.0000,0.0000) (-0.0066,0.0267) (-0.0131,0.0534) (-0.0196,0.0802) (-0.0260,0.1069) (-0.0323,0.1337) (-0.0385,0.1605) (-0.0446,0.1874) (-0.0505,0.2142) (-0.0561,0.2411) (-0.0616,0.2681) (-0.0668,0.2951) (-0.0717,0.3222) (-0.0763,0.3493) (-0.0805,0.3765) (-0.0844,0.4038) (-0.0878,0.4311) (-0.0907,0.4584) (-0.0932,0.4858) (-0.0951,0.5133) (-0.0964,0.5407) (-0.0972,0.5682) (-0.0972,0.5958) (-0.0966,0.6233) (-0.0952,0.6507) (-0.0931,0.6782) (-0.0901,0.7055) (-0.0863,0.7328) (-0.0816,0.7599) (-0.0760,0.7868) (-0.0695,0.8135) (-0.0621,0.8400) (-0.0537,0.8662) (-0.0443,0.8921) (-0.0339,0.9175) (-0.0225,0.9426) (-0.0101,0.9672) (0.0033,0.9912) (0.0176,1.0147) (0.0329,1.0375) (0.0492,1.0597) (0.0664,1.0812) (0.0845,1.1019) (0.1035,1.1218) (0.1234,1.1408) (0.1440,1.1590) (0.1655,1.1761) (0.1878,1.1923) (0.2107,1.2075) (0.2343,1.2216) (0.2586,1.2347) (0.2834,1.2465) (0.3087,1.2573) (0.3345,1.2668) (0.3607,1.2751) (0.3873,1.2822) (0.4142,1.2880) (0.4413,1.2925) (0.4687,1.2958) (0.4961,1.2977) (0.5236,1.2984)};
+\end{axis}
+\end{tikzpicture}
+\caption{Slices $s=-5/2$ (dotted), $-1/2$ (dashed), $1/2$ (dash-dotted), $5/4$ and $5/2$ (gray) of the profile of the center $H_0$ in the $(\theta,y)$-strip, and the curve generating $K_0$ (thick). The dashed lines are the walls $\theta=\pm\pi/6$. As $s\to-\infty$ the slices approach the segment $y=0$, which generates the equator $V\cap\Sph^5$.}
+\label{fig:orbit}
+\end{figure}
+
+The first computer-assisted lemma describes the geometry of $H_0$. Let $\mathcal H$ denote the scalar mean curvature of $H_0$ in $\R^6$.
+
+\begin{lemma}\label{lem:center}
+On $0\le v\le1$ the profile \eqref{eq:center} satisfies $\theta_v+2y_v\ge1/4$ and $|y|\le2$, also $|\theta|\le\pi/6-1/32$ for $v\le7/8$, and $\theta_v\ge1/4$, $\theta\ge0$ for $v\ge7/8$. The curve generating $K_0$ satisfies $y(v)\ge v/2$ for $0\le v\le1$ and $86130181<10^8\tanh y(1)<86130183$. The rescaled mean curvature $Z=e^s\mathcal H$ satisfies
+\[
+ |Z|<10^{-33},\qquad|\partial_sZ|<3\cdot10^{-32},\qquad|\partial_vZ|<6\cdot10^{-31}
+\]
+everywhere, and on the conical part $\|Z\|_{L^2(0\le v\le1)}\le95\cdot10^{-45}$ and $\|\partial_vZ\|_{L^2(0\le v\le1)}\le168446\cdot10^{-45}$.
+\end{lemma}
+
+The first inequality implies that each slice is embedded, since $\theta+2y$ is strictly increasing along it. The bound on $Z$ is proved for each unblended polynomial panel by enclosing the numerator of $Z$ in exact arithmetic on a grid and bounding the remaining Fourier modes after a cosine change of variable; the differences across the blends, including their derivatives, are estimated separately.
+
+The linear problem is solved on a model cylinder. Let $A=-\partial_t^2-\partial_z^2-\cot z\,\partial_z$ on $\R\times[0,\pi/2]$ with the measure $\sin z\,dt\,dz$; this is the Laplacian of $\R\times\Sph^2$ on functions of $(t,z)$, with $z$ the polar angle, and functions odd about the equator $z=\pi/2$ are the model for signed functions, the poles $z=0$ playing the role of the walls. The next lemma, also verified by computer, puts the Jacobi operator of $H_0$ into this form.
+
+\begin{lemma}\label{lem:chart}
+There are a $C^3$ diffeomorphism $(s,v)\mapsto(t,z)$ from $\R\times[0,1]$ onto $\R\times[0,\pi/2]$, with $z=0$ at the wall $v=1$, $z=\pi/2$ at $v=0$, $t=3s+b_-$ for $s\le-46$ and $t=\zeta s+b_+$ for $s\ge37$ with $250/197\le\zeta\le3$, and a function $\psi(t)$ with $\psi'=5/6$ for $t\le3$, $\psi'=5/(2\zeta)$ for $t\ge7$, $\psi''\ge0$, such that the following holds. Let $G$ be the metric of the profile in the coordinates $(t,z)$, $B=\sqrt{\det G}\,G^{-1}$, $\rho^2=e^{3s}\operatorname{sech}^3y\cos3\theta/(4\sin z)$ and $k=e^\psi/\rho$. Then for signed functions $u$,
+\[
+ \sqrt{\det G}\;k^{-1}\big(-\Delta_{H_0}-|A_{H_0}|^2\big)(ku)=e^{-\psi}\big(-\operatorname{div}(B\nabla)+V\big)e^{\psi}u,\qquad V=\rho^{-1}\operatorname{div}(B\nabla\rho)-\sqrt{\det G}\,|A_{H_0}|^2,
+\]
+with $\operatorname{div}$ for the measure $\sin z\,dt\,dz$ on vector fields. For the bounds on $E=B-I$, with entries $a,b,c$ in the order $tt,tz,zz$, the tensor is extended to $\R\times\Sph^2$ by the azimuthal entry $c$ and no azimuthal cross terms; $|E|$ is the Hilbert--Schmidt norm of the extension and $\operatorname{div}E$ its covariant divergence, with components $(a_t+b_z+b\cot z,\ b_t+c_z)$. Moreover $|B-I|\le2\cdot10^{-15}$, $|\operatorname{div}(B-I)|\le10^{-9}$, $|V|\le8$, and $V$ satisfies the hypotheses on moments in Propositions~\ref{prop:cylinder} and~\ref{prop:twoend}.
+\end{lemma}
+
+The identity is the ground state transform, since the orbit volume times the area element of the profile is a constant multiple of $\rho^2\sqrt{\det G}\,\sin z\,dt\,dz$. Only the inequalities are verified by computer. The next proposition is the linear estimate; its proof is elementary and given in full.
+
+\begin{proposition}\label{prop:cylinder}
+Let $\delta=5/6$ and let $m_0(t)$ be the piecewise linear function through
+\[
+ (-3,\tfrac15),\ (-2,0),\ (-1,-\tfrac12),\ (0,-\tfrac75),\ (\tfrac12,-\tfrac{43}{20}),\ (\tfrac32,-\tfrac{26}5),\ (\tfrac74,-\tfrac{111}{20}),
+\]
+constant outside $[-3,7/4]$. Let $|V|\le8$, and for almost every $t$ let $m(t)$ and $\varsigma(t)$ be the mean and the standard deviation of $V(t,\cdot)$ for the probability measure $3\cos^2z\sin z\,dz$ on $[0,\pi/2]$. Assume
+\begin{equation}\label{eq:moments}
+ |m-m_0|\le\tfrac14,\qquad \varsigma\le\tfrac85.
+\end{equation}
+Let $B=I+E$ be symmetric with $|E|,|\operatorname{div}E|\le10^{-3}$. Then on functions of $(t,z)$ odd about $z=\pi/2$, with $A$ defined on $H^2$, $T_B=e^{-\delta t}\big(-\operatorname{div}(B\nabla)+V\big)e^{\delta t}$ is onto $L^2$, has a one-dimensional kernel, and has a right inverse $Q$ with $\|(1+A)Q\|_{L^2\to L^2}\le200$.
+\end{proposition}
+
+\begin{proof}
+First let $B=I$, so that $T=A+V-\delta^2-2\delta\partial_t$. Put $q=47/36+m_0$, $c_0=5/4$, and $\alpha(t)=t^3/9-3t/4$ on $[-3/2,3/2]$, extended by the constants $\pm3/4$; then $\alpha$ is $C^1$ and decreasing. For $L_0=-\partial_t^2+2\delta\partial_t+q$ and $P=\partial_t+\alpha$, expanding $\|L_0f-c_0Pf\|^2\ge0$ and integrating by parts gives
+\[
+ \|L_0f\|^2\ge c_0\int\big[(4\delta+2\alpha-c_0)f'^2+P_0f^2\big]dt,\qquad P_0=\alpha(2q-c_0\alpha)-q'-\tfrac5{12}\alpha'-\alpha''.
+\]
+Here $4\delta+2\alpha-c_0\ge7/12$. On each interval of linearity of $m_0$ one checks $P_0\ge97/80$; for example on $[-1,0]$, with $x=-t$, one has $q=-17/180+9x/10$, $-q'=9/10$, $0\le\alpha\le3x/4$ and $2q-c_0\alpha\ge-17/90$, so $P_0\ge9/10+5/16+(2/3-17/120)x-5x^2/36\ge97/80$; the other intervals are similar and easier. Hence $\|L_0f\|\ge(\sqrt{97}/8)\|f\|\ge(49/40)\|f\|$.
+
+Split $v=ef+w$ with $e=\sqrt3\cos z$, the first odd spherical harmonic, of eigenvalue $2$, and $w\perp e$ on each slice; the other axially symmetric odd harmonics have eigenvalues at least $12$. Write $T^*v=eg+h$. The $e$-component of $T^*$ is $L_0$ with $q$ replaced by $2-\delta^2+m=47/36+m$, and the coupling between the components is the map $f\mapsto(V-m)ef$ projected onto the complement, together with its adjoint, both of norm at most $\varsigma$. By \eqref{eq:moments} and the real energy on the complement,
+\[
+ \|g\|\ge\tfrac{39}{40}\|f\|-\tfrac85\|w\|,\qquad \|h\|\ge\tfrac{119}{36}\|w\|-\tfrac85\|f\|,
+\]
+since $12-8-\delta^2=119/36$ and the drift term has zero real pairing. Multiplying by $\|f\|$, $\|w\|$ and adding, the resulting quadratic form minus $\tfrac3{20}(\|f\|^2+\|w\|^2)$ has determinant $\tfrac{33}{40}(\tfrac{119}{36}-\tfrac3{20})-\tfrac{64}{25}>0$, so $\|T^*v\|\ge\tfrac3{20}\|v\|$. Hence $T$ is onto, and for $b\in L^2$ the solution $u\perp\ker T$ satisfies $\|u\|\le\tfrac{20}3\|b\|$. Pairing $Tu=b$ with $u$ gives $\|\nabla u\|^2\le\big(\tfrac{20}3+(8+\tfrac{25}{36})\tfrac{400}9\big)\|b\|^2<400\|b\|^2$, and then $\|(1+A)u\|\le100\|b\|$. Denote this right inverse by $Q_I$.
+
+The kernel has dimension one: deform $V$ linearly to $m_0$, which keeps \eqref{eq:moments}; the restricted inverse persists, so the dimension is constant. For $V=m_0$ the complement is positive, and the scalar equation has exponents $-\delta\pm\sqrt{2+m_0}$ on the two constant tails, exactly one decaying at $-\infty$ and both decaying at $+\infty$.
+
+For general $B$, Bochner's formula on $\Sph^2$ gives $\|\nabla^2u\|\le\|Au\|$, and $\|\nabla u\|\le\tfrac12\|(1+A)u\|$. Expanding $T_B-T$ gives $\|(T_B-T)u\|\le10^{-3}\big(1+\tfrac{1+2\delta}2+\delta+\delta^2\big)\|(1+A)u\|\le\tfrac1{200}\|(1+A)u\|$. Then $Q=Q_I(1+(T_B-T)Q_I)^{-1}$ satisfies the bound.
+\end{proof}
+
+The weight $e^{\delta t}$ suits the plane end, where $t=3s+b_-$ and $e^{\delta t}$ is a multiple of $e^{5s/2}$. At the conical end the natural weight is again $e^{5s/2}$, which in $t=\zeta s+b_+$ is a constant multiple of $e^{5t/(2\zeta)}$. The next proposition allows the weight $e^\psi$ of Lemma~\ref{lem:chart}.
+
+\begin{proposition}\label{prop:twoend}
+Assume the hypotheses of Proposition~\ref{prop:cylinder} with $|E|,|\operatorname{div}E|\le10^{-4}$, and for $t\ge3$ also
+\[
+ \int_0^{\pi/2}Ve_3^2\sin z\,dz\ge-\tfrac{49}{10},\qquad \varsigma_3\le\tfrac85,
+\]
+where $e_3=\tfrac{\sqrt7}2(5\cos^3z-3\cos z)$ and $\varsigma_3$ is the standard deviation of $V$ for $e_3^2\sin z\,dz$. Let $\psi'$ increase from $5/6$ for $t\le3$ to a constant at most $197/100$ for $t\ge7$, with $|\psi''|,|\psi'''|\le1$. Then $e^{-\psi}(-\operatorname{div}(B\nabla)+V)e^{\psi}$ has a one-dimensional kernel and a right inverse $Q$ with $\|(1+A)Q\|\le256$. If $E$ and $V$ are independent of $t$ for large $t$, the operator with these frozen coefficients is bijective with the same bound.
+\end{proposition}
+
+The proof is that of Proposition~\ref{prop:cylinder}, with $q=2+m_0-\psi'^2$, the third harmonic split off for $t\ge3$, where $\psi'$ can be large, and the skew term $2\psi'\partial_t+\psi''$, which has zero real pairing.
+
+The equation for $H$ is solved as a normal graph $Y=X+kvN$ over $H_0$, where $X$ parametrizes $H_0$ and $N$ is its unit normal. In the coordinates of Lemma~\ref{lem:chart} the minimal surface equation becomes
+\[
+ \mathcal F(v)=\mathcal E+\mathcal Lv+\mathcal N(v)=0,
+\]
+where $\mathcal E=\sqrt{\det G}\,\mathcal H/k$ is the normalized mean curvature of $H_0$, $\mathcal L=e^{-\psi}(-\operatorname{div}(B\nabla)+V)e^\psi$, and $\mathcal N$ vanishes to second order. Because $H_0$ is exactly a cone for $s\ge37$, the forcing $\mathcal E=C\,Z$, $C=\sqrt{\det G}/(ke^s)$, is independent of $t$ there, where $Z$ is, up to sign, the mean curvature of $K_0$ in $\Sph^5$; it need not be square integrable. It is therefore removed in two steps. Here $\psi(0)=0$ and $\psi'$ is the interpolation of Step~6 of the two-end estimate in the proof of Theorem~\ref{thmC}. Let $\|\cdot\|_m$ denote the norm of $(1+A)^{m/2}u$ in $L^2$; on $\{t\le50\}$, $\|\cdot\|_1$ denotes the square root of the integral of $|f|^2+|Df|^2$ over that region; on $\Sph^2$ the norms are taken for the normalized area, so that for signed functions they agree with the norms on $[0,\pi/2]$ for $\sin z\,dz$.
+
+\begin{proposition}\label{prop:correction}
+On $t\le50$ one has $\|\mathcal E\|_1\le10^{-25}$, and for $t\ge50$ the forcing equals a function $\mathcal E_+$ on the sphere with $\|\mathcal E_+\|_{H^1(\Sph^2)}\le10^{-37}$. The linear operators have right inverses from $H^1$ to $H^3$ of norm at most $40000$, and $\|\mathcal N'(v)\|_{H^3\to H^1}\le256\cdot10^{12}\|v\|_3$ for $\|v\|_3\le10^{-10}/256$. Consequently there are signed functions $w$ on $\Sph^2$ and $u$ on the cylinder with
+\[
+ \|w\|_{H^3(\Sph^2)}\le8\cdot10^{-33},\qquad \|u\|_3\le8\cdot10^{-21},
+\]
+such that $X+kwN$ is a minimal cone for $t\ge50$ and $v=\chi w+u$ solves $\mathcal F(v)=0$, where $\chi$ rises from $0$ to $1$ on $[50,150]$. The linearization of $\mathcal F$ at this solution, acting on signed $H^3$ increments of $v$, has a right inverse from $H^1$ to $H^3$.
+\end{proposition}
+
+The first step solves the frozen equation $\mathcal E_++\mathcal L_+w+\mathcal N_+(w)=0$ on $\Sph^2$ by the contraction mapping principle; this corrects $K_0$ to a minimal hypersurface $K$. The second step solves for $u$ with the square integrable forcing $\mathcal F(\chi w)$. The constants in the contraction are checked in exact rational arithmetic. The bounds on $\mathcal E$ are those of Lemma~\ref{lem:center} multiplied by the coefficient bounds of the chart, and the nonlinear estimate follows from the product estimates of the Sobolev spaces on $\R\times\Sph^2$ with explicit constants.
+
+\begin{proof}[Proof of Theorem~\ref{thm:disk}]
+By Proposition~\ref{prop:correction}, $|v|+|\nabla v|<10^{-19}$, so the graph $Y$ is a $C^{1,\gamma}$ hypersurface, embedded by the first inequality of Lemma~\ref{lem:center}, and a weak solution of the minimal surface equation off the walls and the origin. The walls have codimension two and the origin codimension five, so the regularity theory for minimal graphs gives a smooth minimal hypersurface $H$. Near the origin the height of $H$ over $V$ is $o(r)$ with gradient $o(1)$, by the decay of the first derivatives of the correction, so the origin is a removable point of the weak equation and, after bootstrapping, $H$ contains $0$ and is tangent to $V$ there; the parametrization by $(s,v,Q)$ identifies $H$ with $\R^5$, and truncations at a fixed large radius are diffeomorphic to $D^5$. For $t\ge150$ the hypersurface $X+kwN$ is a minimal cone $C(K)$, and its wall height differs from that of $K_0$ by less than $10^{-9}$. By Lemma~\ref{lem:center} it lies in the interval $I$ of Lemma~\ref{lem:linkcomp}. The correction fixes $v=0$ and changes the derivative in $v$ by less than $10^{-3}$, so by $y(v)\ge v/2$ the corrected latitude is positive for $0<v\le1$, and $v=0$ is the first point at height zero. Since the regular solution at the wall with a given height is unique, $K$ is one of the links of Theorem~\ref{thm:link}.
+
+It remains to prove the expansion of the end, $a\ne0$, and injectivity. Write the end as a normal graph of $U$ over $C(K)$ and put $w=U/R$, $s=\log R$. The equation becomes $w_{ss}+5w_s+(4-B_K)w=F(w)$ with $F$ quadratic. Its first component has the characteristic exponents $-5/2\pm i\beta$, and the others have $-5/2\pm\gamma_j$ with $\gamma_j=\sqrt{9/4+\mu_j}\ge\sqrt{9/4+\mu_2}>5/2$, because $\mu_2>4$. A weighted convolution estimate gives $w=O(e^{-2s})$, and then $w=e^{-5s/2}\Re(ae^{i\beta s})\phi+O(e^{-4s})$, that is $U=R^{-3/2}\Re(aR^{i\beta})\phi+O(R^{-3})$.
+
+Let $u$ be a signed Jacobi field with $u=O(R^{-3/2})$ and zero oscillatory coefficient. The same argument applied to $R^{3/2}u$ gives $u=O(R^{-3/2-\lambda})$ for some $\lambda>5/2$. For every compactly supported smooth signed $g$ off the origin, Proposition~\ref{prop:correction} at the solution gives $f$ with $(-\Delta_H-|A_H|^2)f=g$ and $|f|+r|\nabla f|=O(r)$ at both ends of $H\setminus\{0\}$. Green's formula on $H$ between a small sphere around the origin and a large one has boundary terms tending to zero, so $\int_Hug=0$ for all such $g$, and $u=0$. Finally, if $a=0$, the dilation field $X\cdot\nu_H$ would be a signed Jacobi field of order $O(R^{-3})$, hence zero; then $H$ would be invariant under dilations and, being smooth at the origin, a plane, which it is not.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thmC}}\label{sec:proofC}
+
+For $N\ge7$ put $q=N-5\ge2$. Theorems~\ref{thm:link} and~\ref{thm:disk} give $K$ and $H$ with the hypotheses of Theorem~\ref{thmB}: on signed functions $\mu_1<-9/4<-2<4<\mu_2$, so $\mu_1$ is the only eigenvalue below $-9/4$ and none of $-9/4,-2,4$ occurs. Theorem~\ref{thmB} gives infinitely many pairwise non-congruent $SO(3)\times O(q)$-invariant minimal hyperspheres in $\Sph^{q+5}=\Sph^N$ with index tending to infinity.
+
+For $N=4,5,6$ the following shooting argument is Hsiang's. Write points of $\Sph^N$ as $(\sin r\,\omega,\cos r)$ with $\omega\in\Sph^{N-1}$, and use on $\R^N$ the action of $O(2)\times O(2)$ for $N=4$, conjugation on $\Sym$ for $N=5$, and $O(3)\times O(3)$ for $N=6$. Their principal orbits on $\Sph^{N-1}$ have codimension one, with unit speed section $|\theta|<\pi/(2g)$ and orbit volume proportional to $\cos^p(g\theta)$, where $(g,p)=(2,1),(3,1),(2,2)$ and $m=gp=N-2$. With $x=\log\tan(r/2)$ a curve $\theta(x)$ with tangent angle $\alpha$ generates a minimal hypersurface if and only if
+\[
+ \theta_x=\tan\alpha,\qquad \alpha_x=-m\tan(g\theta)-(m+1)\cos r\tan\alpha,\qquad\cos r=-\tanh x,
+\]
+the Euler--Lagrange equations of the length with density $(\sin r)^{m+1}\cos^p(g\theta)$. Start at the wall $(x,\theta)=(-T,\pi/(2g))$ with the solution that is regular there. The quantity $-\log\cos\alpha-p\log\cos(g\theta)$ decreases along solutions for $x<0$, and for $T\to\infty$ the solutions converge, after translation, to a solution of the limiting system with $\cos r=1$, which tends to $(\theta,\alpha)=(0,0)$. Near $(0,0)$ the argument of $\theta+i\alpha$ decreases at a rate bounded below, since the quadratic form $mg\theta^2+(m+1)\cos r\,\theta\alpha+\alpha^2$ is positive definite for $0\le\cos r\le1$ exactly when $(m+1)^2<4mg$, which holds in the three cases. Hence the argument at $x=0$ tends to $-\infty$ as $T\to\infty$, and $\theta(0)=0$ for a sequence $T_j\to\infty$. The odd extension $\theta(x)=-\theta(-x)$ is a solution reaching the opposite wall, and it generates a minimal hypersphere. Its second fundamental form at the first wall has a principal curvature of absolute value $|\cot r|$ with $r=2\arctan e^{-T_j}\to0$, so a subsequence has strictly increasing curvature maxima and is pairwise non-congruent. \qed
+
+\begin{thebibliography}{99}
+
+\bibitem{AR} O.~Agudelo Rico and M.~Rizzi, arXiv:2512.11804, Theorem~1.6.
+
+\bibitem{HS} R.~Hardt and L.~Simon, \emph{Area minimizing hypersurfaces with isolated singularities}, J. Reine Angew. Math. \textbf{362} (1985), 102--129.
+
+\bibitem{H1} W.-Y.~Hsiang, \emph{Minimal cones and the spherical Bernstein problem, I}, Ann. of Math. (2) \textbf{118} (1983), 61--73.
+
+\bibitem{H2} W.-Y.~Hsiang, \emph{Minimal cones and the spherical Bernstein problem, II}, Invent. Math. \textbf{74} (1983), 351--369.
+
+\bibitem{HHT} W.-T.~Hsiang, W.-Y.~Hsiang and P.~Tomter, \emph{On the existence of minimal hyperspheres in compact symmetric spaces}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{21} (1988), 287--305.
+
+\bibitem{HT} W.-Y.~Hsiang and P.~Tomter, \emph{On minimal immersions of $S^{n-1}$ into $S^n(1)$, $n\ge4$}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{20} (1987), 201--214.
+
+\bibitem{KMP} R.~Kusner, R.~Mazzeo and D.~Pollack, \emph{The moduli space of complete embedded constant mean curvature surfaces}, arXiv:dg-ga/9408004.
+
+\bibitem{Ma} L.~Mazet, \emph{Minimal hypersurfaces asymptotic to Simons cones}, arXiv:1407.2474.
+
+\bibitem{MPU} R.~Mazzeo, D.~Pollack and K.~Uhlenbeck, \emph{Moduli spaces of singular Yamabe metrics}, arXiv:dg-ga/9406004.
+
+\bibitem{QWZ} Z.~Qin, T.~Wang and X.~Zhou, \emph{Chern's spherical Bernstein problem in odd dimensions}, arXiv:2612.11652.
+
+\bibitem{T} P.~Tomter, \emph{The spherical Bernstein problem in even dimensions and related problems}, Acta Math. \textbf{158} (1987), 189--212.
+
+\bibitem{Tu} W.~Tucker, \emph{Validated numerics. A short introduction to rigorous computations}, Princeton University Press, 2011.
+
+\bibitem{W} Z.~Wang, \emph{Deformations of singular minimal hypersurfaces I, isolated singularities}, arXiv:2011.00548.
+
+\end{thebibliography}
+
+\end{document}
